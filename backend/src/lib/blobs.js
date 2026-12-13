@@ -1,8 +1,10 @@
 // Binary storage for images.
 //   local -> backend/.data/media/<key>, served by the dev server at /media/<key>
 //   aws   -> private S3 bucket, served through CloudFront at /media/<key>
+//   netlify -> Netlify Blobs, served by the api function at /media/<key>
 import { mkdir, readFile, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
+import { createNetlifyBlobs } from "./netlify-storage.js";
 
 const SAFE_KEY = /^[a-z0-9][a-z0-9/_.-]{0,200}$/i;
 
@@ -11,6 +13,7 @@ function assertKey(key) {
 }
 
 export function createBlobs(config) {
+  if (config.storage === "netlify") return createNetlifyBlobs(config);
   const url = (key) => `${config.mediaBaseUrl.replace(/\/$/, "")}/${key}`;
   if (config.storage !== "aws") {
     const root = path.join(config.dataDir, "media");

@@ -2,12 +2,15 @@
 // Every item has a sort key `sk`; the partition key is fixed to the one user.
 //   local -> JSON file on disk (development and tests)
 //   aws   -> DynamoDB table (PK = "USER#me", SK = sk)
+//   netlify -> Netlify Blobs (see lib/netlify-storage.js)
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
+import { createNetlifyStore } from "./netlify-storage.js";
 
 export const PK = "USER#me";
 
 export function createStore(config) {
+  if (config.storage === "netlify") return createNetlifyStore();
   return config.storage === "aws" ? createDynamoStore(config) : createFileStore(config);
 }
 

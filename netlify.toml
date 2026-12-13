@@ -1,0 +1,28 @@
+# Netlify deployment (free plan). See docs/DEPLOYMENT.md -> "Netlify".
+# Secrets (APP_ACCESS_KEY, VAPID keys, AI keys) are set as Netlify environment
+# variables, never in this file.
+
+[build]
+  publish = "frontend"
+  command = "npm --prefix backend ci --omit=dev"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
