@@ -43,11 +43,12 @@ const CONCEPT_SCHEMA = {
   },
 };
 
-export function createAnthropicText(config) {
+// `options.fetch` lets tests stub HTTP without a real key.
+export function createAnthropicText(config, options = {}) {
   if (!config.anthropicApiKey) {
     throw new ProviderError("TEXT_PROVIDER=anthropic but ANTHROPIC_API_KEY is not set.", { retryable: false });
   }
-  const client = new Anthropic({ apiKey: config.anthropicApiKey, maxRetries: 3, timeout: 240_000 });
+  const client = new Anthropic({ apiKey: config.anthropicApiKey, maxRetries: options.maxRetries ?? 3, timeout: 240_000, ...(options.fetch ? { fetch: options.fetch } : {}) });
 
   async function structured({ system, content, schema, effort }) {
     let response;
