@@ -105,8 +105,9 @@ export async function render(root, { navigate }) {
     enableBtn.hidden = false;
     enableBtn.disabled = false;
     if (!support.supported) {
-      notifStatus.textContent = support.reason;
-      if (isIOS() && !isStandalone()) steps.hidden = false;
+      const needsHomeScreen = isIOS() && !isStandalone();
+      notifStatus.textContent = needsHomeScreen ? "iPhone sends notifications to apps on your Home Screen (iOS 16.4 or later). Three steps:" : support.reason;
+      steps.hidden = !needsHomeScreen;
       enableBtn.hidden = true;
     } else if (subscribed) {
       notifStatus.textContent = "Notifications are on for this device ✓";

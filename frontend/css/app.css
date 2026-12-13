@@ -121,6 +121,13 @@ input[type=text], input[type=password], input[type=search], input[type=time], se
 }
 .theme-light input, .theme-light select, .theme-light textarea { background: rgba(255,255,255,.9); border-color: rgba(46,40,48,.12); }
 select option, select optgroup { color: #222; }
+/* Safari draws its own white dropdown unless the native look is turned off. */
+select {
+  -webkit-appearance: none; appearance: none; padding-right: 40px; color: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9b8c4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+[hidden] { display: none !important; }
 textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
 input[type=range] { width: 100%; accent-color: var(--rose); }
 .form-error { color: #f0a0a8; margin: 0; font-size: 14px; }
