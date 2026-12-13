@@ -4,7 +4,8 @@
 
 [build]
   publish = "frontend"
-  command = "npm --prefix backend ci --omit=dev"
+  # The root install (automatic) provides the libraries the functions need.
+  command = "echo Static site and functions; no build step"
 
 [build.environment]
   NODE_VERSION = "22"

@@ -146,6 +146,11 @@ input[role=switch]:checked::after { transform: translateX(20px); }
   display: flex; gap: 2px; padding: 6px; border-radius: 28px; width: min(560px, calc(100% - 20px));
   transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
+/* Netlify's free plan pins a "Powered by Netlify" badge to the bottom-right
+   corner; keep the tab bar above it so every tab stays tappable. */
+.host-badge { --host-badge-h: 64px; }
+.host-badge .tabbar { bottom: calc(10px + var(--host-badge-h) + var(--safe-b)); }
+.host-badge .page { padding-bottom: calc(var(--tabbar-h) + var(--host-badge-h) + var(--safe-b) + 36px); }
 .tabbar.glass { background: rgba(30, 27, 32, .9); }
 .theme-light .tabbar.glass { background: rgba(255, 255, 255, .96); }
 .tabbar a { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 6px 0 4px; border-radius: 20px; text-decoration: none; color: inherit; opacity: .6; font-size: 10.5px; letter-spacing: .02em; }

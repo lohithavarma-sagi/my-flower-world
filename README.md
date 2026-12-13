@@ -7,7 +7,9 @@ A small, calm layer on top of my iPhone:
 - **My mantra:** written exactly my way, in my choice of font, size, colour, alignment and spacing.
 - **AI bouquets:** learned from my Pinterest inspiration, generated on demand or every 6/12/24 hours, kept in a searchable gallery with favourites and downloads.
 
-It is an installable **Progressive Web App (PWA)** with a small serverless backend on AWS. See [docs/IOS.md](docs/IOS.md) for why it is a PWA rather than a native app, and what iOS does and doesn't allow.
+**Live site: https://my-flower-world.netlify.app** (on the iPhone: open it in Safari → Share → Add to Home Screen, then enter your access key in Settings).
+
+It is an installable **Progressive Web App (PWA)** with a small serverless backend, hosted free on Netlify (an AWS setup is also included). See [docs/IOS.md](docs/IOS.md) for why it is a PWA rather than a native app, and what iOS does and doesn't allow.
 
 | Sloka | Bouquet | Jai Shree Ram | Mantra | Collection |
 |---|---|---|---|---|
@@ -66,7 +68,11 @@ npm run test:e2e     # Playwright: every user journey on desktop Chrome and iPho
 
 The first e2e run needs `npx playwright install chromium webkit`. The real-push e2e test is skipped by default: browsers under automation can't register with Apple's or Google's push services. Real notification delivery is checked on the iPhone after deployment.
 
-## Deploy to AWS
+## Hosting on Netlify (live site, free)
+
+The live site runs on Netlify's free plan: the static app from `frontend/`, the API as Netlify Functions (`netlify/functions/`), storage in Netlify Blobs, a background function for AI jobs and a scheduled function every 15 minutes for reminders and automatic bouquets. Every push to `main` on GitHub redeploys it. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#netlify-free--the-live-site).
+
+## Deploy to AWS (alternative)
 
 ```bash
 aws configure                  # your own AWS credentials (never paste them into chat)
@@ -112,7 +118,8 @@ assets/              source artwork (app icon)
 | Step | Needs | Cost |
 |---|---|---|
 | GitHub repository | Your GitHub login (browser sign-in) | Free |
-| AWS deployment | An AWS account and credentials on this computer | About $0–2/month for one person (mostly free tier) |
+| Netlify hosting (live site) | Your Netlify login (browser sign-in) | Free plan |
+| AWS deployment (optional alternative) | An AWS account and credentials on this computer | About $0–2/month for one person (mostly free tier) |
 | Real AI aesthetic learning | Anthropic API key | Pay per use, about a few cents per analysis |
 | Real AI bouquet images | OpenAI API key | Pay per image. Every 6 h means about 120 images a month. See DEPLOYMENT.md |
 | iPhone notifications | iOS 16.4+, app added to the Home Screen | Free |

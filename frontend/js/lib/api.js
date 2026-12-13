@@ -33,7 +33,7 @@ export async function api(path, { method = "GET", body, signal } = {}) {
   }
   if (!res.ok) {
     const err = new ApiError(data?.error || `Request failed (${res.status}).`, res.status);
-    if (res.status === 401) window.dispatchEvent(new CustomEvent("mfw:unauthorised"));
+    if (res.status === 401) window.dispatchEvent(new CustomEvent("mfw:unauthorised", { detail: { key } }));
     throw err;
   }
   return data;

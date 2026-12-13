@@ -80,8 +80,18 @@ async function render() {
 }
 
 window.addEventListener("hashchange", render);
-window.addEventListener("mfw:unauthorised", () => {
-  if (!load("accessKey", "")) toast("Enter your app access key in Settings to connect.", "warn");
+// Host badge (Netlify free plan): make room for it below the tab bar.
+if (document.querySelector("script[data-nf-variant='public']")) document.documentElement.classList.add("host-badge");
+
+// One message at a time, and only about the key that was actually sent: a
+// request that started before the key was saved must not report it as wrong.
+let lastKeyToast = 0;
+window.addEventListener("mfw:unauthorised", (e) => {
+  const key = load("accessKey", "");
+  if (e.detail && "key" in e.detail && e.detail.key !== key) return;
+  if (Date.now() - lastKeyToast < 4000) return;
+  lastKeyToast = Date.now();
+  if (!key) toast("Enter your app access key in Settings to connect.", "warn");
   else toast("Your access key was not accepted. Check it in Settings.", "error");
 });
 

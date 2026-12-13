@@ -1,6 +1,6 @@
 // Service worker: offline app shell, push notifications, and notification taps
 // that open the right screen (e.g. the Jai Shree Ram interaction).
-const VERSION = "mfw-v1";
+const VERSION = "mfw-v2";
 const SHELL = [
   "/",
   "/index.html",
