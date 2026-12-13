@@ -11,7 +11,8 @@ export async function render(root, { navigate, returnRoute }) {
   const hint = root.querySelector(".jai-hint");
   let step = 0;
   let busy = false;
-  requestAnimationFrame(() => text.classList.add("in"));
+  void text.offsetWidth; // reflow so the fade-in transition runs
+  text.classList.add("in");
 
   function swap(next, fn) {
     busy = true;
@@ -19,7 +20,8 @@ export async function render(root, { navigate, returnRoute }) {
     setTimeout(() => {
       if (next) text.textContent = next;
       fn?.();
-      requestAnimationFrame(() => text.classList.add("in"));
+      void text.offsetWidth;
+      text.classList.add("in");
       busy = false;
     }, 650);
   }

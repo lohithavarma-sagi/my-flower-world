@@ -60,7 +60,7 @@ export async function render(root, { navigate }) {
     } else if (subscribed) {
       notifStatus.textContent = "Notifications are on for this device.";
       enableBtn.textContent = "Re-connect notifications";
-    } else if (support.permission === "denied") {
+    } else if ("Notification" in window && Notification.permission === "denied") {
       notifStatus.textContent = "Notifications are blocked. Allow them in your device settings for this app.";
     } else {
       notifStatus.textContent = "Notifications are off for this device. Tap Enable to allow them.";

@@ -1,7 +1,8 @@
 // Creates .env from .env.example with freshly generated VAPID keys and an app
 // access key. Never overwrites an existing .env. Keys stay on this computer.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { randomBytes, generateKeyPairSync } from "node:crypto";
+import { randomBytes } from "node:crypto";
+import { generateVapidKeys } from "./lib/vapid.mjs";
 
 const target = new URL("../.env", import.meta.url);
 if (existsSync(target)) {
@@ -9,13 +10,7 @@ if (existsSync(target)) {
   process.exit(0);
 }
 
-// VAPID keys are a P-256 key pair, base64url encoded (same format web-push uses).
-const { publicKey, privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
-const pubJwk = publicKey.export({ format: "jwk" });
-const privJwk = privateKey.export({ format: "jwk" });
-const b64u = (b) => Buffer.from(b, "base64url");
-const vapidPublic = Buffer.concat([Buffer.from([4]), b64u(pubJwk.x), b64u(pubJwk.y)]).toString("base64url");
-const vapidPrivate = privJwk.d;
+const { publicKey: vapidPublic, privateKey: vapidPrivate } = generateVapidKeys();
 
 let env = readFileSync(new URL("../.env.example", import.meta.url), "utf8");
 env = env

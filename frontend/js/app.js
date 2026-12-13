@@ -69,7 +69,8 @@ async function render() {
     const cleanup = await mod.render(app, { params: route.params, navigate, returnRoute });
     if (seq !== renderSeq) return cleanup?.();
     current = { name: route.name, cleanup };
-    requestAnimationFrame(() => app.classList.add("page-in"));
+    void app.offsetWidth; // reflow so the fade-in transition runs
+    app.classList.add("page-in");
     app.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } catch (err) {

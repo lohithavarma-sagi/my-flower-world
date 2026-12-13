@@ -19,7 +19,8 @@ export function toast(message, kind = "info", ms = 3800) {
   el.className = `toast toast-${kind}`;
   el.textContent = message;
   host.appendChild(el);
-  requestAnimationFrame(() => el.classList.add("show"));
+  void el.offsetWidth;
+  el.classList.add("show");
   setTimeout(() => {
     el.classList.remove("show");
     setTimeout(() => el.remove(), 400);

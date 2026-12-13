@@ -117,7 +117,7 @@ export async function render(root, { navigate }) {
   // ---- Notifications ----
   const pushState = root.querySelector(".push-state");
   const paintPush = (on) => {
-    pushState.textContent = !support.supported ? support.reason : on ? "Notifications are on for this device." : support.permission === "denied" ? "Blocked in device settings." : "Off for this device.";
+    pushState.textContent = !support.supported ? support.reason : on ? "Notifications are on for this device." : ("Notification" in window && Notification.permission === "denied") ? "Blocked in device settings." : "Off for this device.";
   };
   paintPush(Boolean(sub));
   root.querySelector("[data-action=push-on]").onclick = (e) =>

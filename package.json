@@ -13,5 +13,7 @@
     "gita:build": "node scripts/build-gita-data.mjs",
     "deploy": "node scripts/deploy.mjs"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
 }
