@@ -5,7 +5,7 @@
 [build]
   publish = "frontend"
   # The root install (automatic) provides the libraries the functions need.
-  command = "echo Static site and functions; no build step"
+  command = "echo No-build-step-needed"
 
 [build.environment]
   NODE_VERSION = "22"
