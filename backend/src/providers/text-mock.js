@@ -120,12 +120,12 @@ export function createMockText() {
         name,
         flowers: best.flowers,
         description:
-          `A ${shape} bouquet of ${flowerList}, softened with ${foliage.join(" and ")} and wrapped in ${wrapping}.`,
+          `${/^[aeiou]/i.test(shape) ? "An" : "A"} ${shape} bouquet of ${flowerList}, softened with ${foliage.join(" and ")} and wrapped in ${wrapping}.`,
         palette,
         shape,
         wrapping,
         foliage,
-        imagePrompt: `Editorial photograph of an original ${shape} bouquet of ${flowerList} with ${foliage.join(", ")}, wrapped in ${wrapping}, palette ${palette.map((p) => p.name).join(", ")}, soft natural light, plain ivory background.`,
+        imagePrompt: `Editorial photograph of an original, ${shape} bouquet of ${flowerList} with ${foliage.join(", ")}, wrapped in ${wrapping}, palette ${palette.map((p) => p.name).join(", ")}, soft natural light, plain ivory background.`,
       };
     },
   };
