@@ -19,7 +19,7 @@ test("generated VAPID keys are accepted by web-push and produce an encrypted req
     keys: { p256dh: ecdh.getPublicKey().toString("base64url"), auth: randomBytes(16).toString("base64url") },
   };
   const details = webpush.generateRequestDetails(subscription, JSON.stringify({ title: "Jai Shree Ram" }), {
-    vapidDetails: { subject: "https://github.com/lohithavarmasagi/my-flower-world", publicKey: keys.publicKey, privateKey: keys.privateKey },
+    vapidDetails: { subject: "mailto:owner@example.com", publicKey: keys.publicKey, privateKey: keys.privateKey },
     TTL: 3600,
   });
   assert.equal(details.method, "POST");

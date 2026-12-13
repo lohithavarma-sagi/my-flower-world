@@ -32,6 +32,8 @@ The deploy script reads `AWS_REGION` and `STACK_NAME` from `.env` (defaults: `ca
 - `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY`: web push keys. Keep these stable, because changing them invalidates existing phone subscriptions.
 - `APP_ACCESS_KEY`: protects your API. You'll paste it into the app once on each device.
 
+**Before deploying,** set `VAPID_SUBJECT` to your own contact, e.g. `mailto:you@yourdomain.com`. Apple's and Google's push services use it to reach the sender. The deploy script won't run with the placeholder.
+
 To use real AI, set:
 ```ini
 TEXT_PROVIDER=anthropic

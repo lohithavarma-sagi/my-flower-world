@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A daily Bhagavad Gita sloka, Jai Shree Ram reminders, a personal mantra and AI bouquets — an iPhone-first PWA on AWS.",
   "scripts": {
-    "setup": "node scripts/setup-env.mjs && npm --prefix backend install",
+    "setup": "node scripts/setup-env.mjs && npm install && npm --prefix backend install",
     "dev": "node backend/local/server.js",
     "test": "node --test tests/unit/",
     "test:e2e": "playwright test",

@@ -59,6 +59,8 @@ const textProvider = env.TEXT_PROVIDER || "mock";
 const imageProvider = env.IMAGE_PROVIDER || "mock";
 if (!env.APP_ACCESS_KEY || env.APP_ACCESS_KEY.length < 16) fail("APP_ACCESS_KEY must be set (16+ characters) — it protects your API. Run `npm run setup` or set it in .env.");
 if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) fail("VAPID keys are missing. Run `npm run setup` (it never overwrites an existing .env; add the keys by hand or delete .env first).");
+if (!/^(mailto:.+@.+|https:\/\/.+)$/.test(env.VAPID_SUBJECT || "") || /example\.com/.test(env.VAPID_SUBJECT))
+  fail("Set VAPID_SUBJECT in .env to your own contact (mailto:you@yourdomain.com or https://your-site). Push services use it to reach the sender.");
 if (textProvider === "anthropic" && !env.ANTHROPIC_API_KEY) fail("TEXT_PROVIDER=anthropic but ANTHROPIC_API_KEY is empty.");
 if (imageProvider === "openai" && !env.OPENAI_API_KEY) fail("IMAGE_PROVIDER=openai but OPENAI_API_KEY is empty.");
 
@@ -138,7 +140,7 @@ aws([
   `OpenAIImageModel=${env.OPENAI_IMAGE_MODEL || "gpt-image-1"}`,
   `OpenAIImageQuality=${env.OPENAI_IMAGE_QUALITY || "medium"}`,
   `ReferenceImagesPerGeneration=${env.REFERENCE_IMAGES_PER_GENERATION || "4"}`,
-  `VapidSubject=${env.VAPID_SUBJECT || "https://github.com/lohithavarmasagi/my-flower-world"}`,
+  `VapidSubject=${env.VAPID_SUBJECT}`,
 ]);
 const outputs = Object.fromEntries(
   JSON.parse(aws(["cloudformation", "describe-stacks", "--stack-name", stack, "--query", "Stacks[0].Outputs", "--output", "json"], { quiet: true }))

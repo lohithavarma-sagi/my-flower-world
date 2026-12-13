@@ -55,7 +55,7 @@ export async function loadConfig(env = process.env) {
     referenceImagesPerGeneration: Number(get("REFERENCE_IMAGES_PER_GENERATION", "4")),
     vapidPublicKey: get("VAPID_PUBLIC_KEY"),
     vapidPrivateKey: get("VAPID_PRIVATE_KEY"),
-    vapidSubject: get("VAPID_SUBJECT", "https://github.com/lohithavarmasagi/my-flower-world"),
+    vapidSubject: get("VAPID_SUBJECT", "mailto:owner@example.com"),
   };
   return loaded;
 }

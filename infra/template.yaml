@@ -34,7 +34,8 @@ Parameters:
     MaxValue: 10
   VapidSubject:
     Type: String
-    Default: https://github.com/lohithavarmasagi/my-flower-world
+    AllowedPattern: "^(mailto:.+@.+|https://.+)$"
+    Description: Contact for push services — mailto:you@yourdomain.com or https://your-site
   SchedulerState:
     Type: String
     Default: ENABLED
