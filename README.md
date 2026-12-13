@@ -70,7 +70,7 @@ The first e2e run needs `npx playwright install chromium webkit`. The real-push 
 
 ## Hosting on Netlify (live site, free)
 
-The live site runs on Netlify's free plan: the static app from `frontend/`, the API as Netlify Functions (`netlify/functions/`), storage in Netlify Blobs, a background function for AI jobs and a scheduled function every 15 minutes for reminders and automatic bouquets. Every push to `main` on GitHub redeploys it. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#netlify-free--the-live-site).
+The live site runs on Netlify's free plan: the static app from `frontend/`, the API as Netlify Functions (`netlify/functions/`), storage in Netlify Blobs, a background function for AI jobs and a scheduled function every 15 minutes for reminders and automatic bouquets. Every push to `main` on GitHub redeploys it automatically (linked 2026-12-13). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#netlify-free--the-live-site).
 
 ## Deploy to AWS (alternative)
 
