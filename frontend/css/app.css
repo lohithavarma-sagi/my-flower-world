@@ -285,3 +285,9 @@ dialog.detail::backdrop { background: rgba(30,24,28,.45); backdrop-filter: blur(
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Notifications page ---------- */
+.center { text-align: center; }
+.setup-steps { margin: 6px 0 12px; padding-left: 20px; line-height: 1.6; }
+.times-preview { margin-top: -4px; }
+.notif-card .btn.wide { margin-top: 4px; }

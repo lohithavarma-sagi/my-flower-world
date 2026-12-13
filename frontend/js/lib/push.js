@@ -27,10 +27,12 @@ export async function currentSubscription() {
   return reg.pushManager?.getSubscription() ?? null;
 }
 
-export async function enablePush() {
+// Ask for permission (only from a button tap) and register this device.
+// `silent` re-registers without asking, when permission was already given.
+export async function enablePush({ silent = false } = {}) {
   const support = pushSupport();
   if (!support.supported) throw new Error(support.reason);
-  const permission = await Notification.requestPermission();
+  const permission = silent ? Notification.permission : await Notification.requestPermission();
   if (permission !== "granted") {
     throw new Error(
       permission === "denied"

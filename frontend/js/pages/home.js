@@ -6,7 +6,7 @@
 import { api, waitForJob } from "../lib/api.js";
 import { load, save } from "../lib/storage.js";
 import { esc, toast, withLoading, formatDateTime } from "../lib/ui.js";
-import { localDateKey, toDevanagariDigits, verseForDay } from "../lib/verse.js";
+import { localDateKey, toDevanagariDigits, verseForDate, isDateKey } from "../lib/verse.js";
 
 let versesPromise;
 const loadVerses = () =>
@@ -15,14 +15,18 @@ const loadVerses = () =>
     return r.json();
   }));
 
-export async function todaysVerse(date = new Date()) {
+// The verse for a calendar day (YYYY-MM-DD). The server picks the same verse
+// for the morning notification.
+export async function verseOn(dateKey = localDateKey()) {
   const data = await loadVerses();
-  const { verse, state } = verseForDay(data.verses, load("verseState"), localDateKey(date));
-  save("verseState", state);
-  return { verse, source: data.source };
+  return { verse: verseForDate(data.verses, dateKey), source: data.source };
 }
 
-export async function render(root, { navigate, returnRoute }) {
+// #/          -> today's sloka
+// #/sloka/<d> -> the sloka for day <d> (opened from the morning notification,
+//                so a notification tapped late still shows that morning's verse)
+export async function render(root, { navigate, returnRoute, params = [] }) {
+  const fixedDay = isDateKey(params[0]) ? params[0] : null;
   root.innerHTML = `<section class="home stage-verse" aria-live="polite">
     <button class="menu-pill glass" type="button" aria-label="Open menu">Menu</button>
     <div class="home-inner"><div class="loading-block"><span class="spinner"></span> Preparing today's sloka…</div></div>
@@ -30,7 +34,7 @@ export async function render(root, { navigate, returnRoute }) {
   const section = root.querySelector(".home");
   const inner = root.querySelector(".home-inner");
   let stage = "verse";
-  let dayKey = localDateKey();
+  let dayKey = fixedDay || localDateKey();
 
   section.querySelector(".menu-pill").addEventListener("click", (e) => {
     e.stopPropagation();
@@ -42,18 +46,19 @@ export async function render(root, { navigate, returnRoute }) {
     section.className = "home stage-verse";
     let verse, source;
     try {
-      ({ verse, source } = await todaysVerse());
+      ({ verse, source } = await verseOn(dayKey));
     } catch (err) {
       inner.innerHTML = `<div class="card glass error-card"><p>${esc(err.message)}</p><button class="btn" data-action="retry">Try again</button></div>`;
       inner.querySelector("[data-action=retry]").onclick = (e) => { e.stopPropagation(); showVerse(); };
       return;
     }
-    const date = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+    const isToday = dayKey === localDateKey();
+    const date = new Date(`${dayKey}T12:00:00`).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
     inner.innerHTML = `
       <article class="verse-card glass fade-up">
         <header class="verse-head">
           <p class="eyebrow">${esc(date)}</p>
-          <p class="eyebrow subtle">Today's sloka · ${esc(verse.theme)}</p>
+          <p class="eyebrow subtle">${isToday ? "Today's sloka" : "Sloka of the day"} · ${esc(verse.theme)}</p>
         </header>
         <p class="sanskrit" lang="sa">${esc(verse.sanskrit).replace(/\n/g, "<br>")}<span class="verse-num"> ॥ ${toDevanagariDigits(`${verse.chapter}.${verse.verse}`)} ॥</span></p>
         <p class="translit" lang="sa-Latn">${esc(verse.transliteration).replace(/\n/g, "<br>")}</p>
@@ -154,7 +159,7 @@ export async function render(root, { navigate, returnRoute }) {
   };
   // A new day while the app stays open: show the new verse.
   const onVisible = () => {
-    if (document.visibilityState === "visible" && localDateKey() !== dayKey) {
+    if (!fixedDay && document.visibilityState === "visible" && localDateKey() !== dayKey) {
       dayKey = localDateKey();
       showVerse();
     }

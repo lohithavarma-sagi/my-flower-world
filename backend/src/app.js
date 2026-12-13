@@ -3,7 +3,9 @@
 // dev server. Full reference: docs/API.md
 import { timingSafeEqual, randomBytes } from "node:crypto";
 import { defaultSettings, mergeSettings, withDefaults, ValidationError } from "./lib/settings.js";
-import { nextGenerationAt } from "./lib/schedule.js";
+import { nextGenerationAt, localParts, reminderTimes } from "./lib/schedule.js";
+import { jaiPayload, morningPayload, DELIVERY } from "./services/notifications.js";
+import { isDateKey } from "../../frontend/js/lib/verse.js";
 import { subscriptionSk, validateSubscription } from "./lib/push.js";
 import { listBouquets, publicBouquet, searchBouquets } from "./services/bouquets.js";
 import { createJob, getJob } from "./services/jobs.js";
@@ -79,6 +81,7 @@ export function createApp(ctx) {
   route("GET", "/api/status", async () => {
     const settings = await getSettings(store);
     const state = (await store.get("STATE")) || {};
+    const notes = (await store.get("NOTIFY")) || state;
     const subs = await store.query("PUSHSUB#");
     const next = nextGenerationAt({ settings, state });
     return json(200, {
@@ -86,7 +89,10 @@ export function createApp(ctx) {
       nextGenerationAt: next ? next.toISOString() : null,
       generationFailures: state.generationFailures || 0,
       lastGenerationError: state.lastGenerationError || null,
-      lastReminderAt: state.lastReminderAt || null,
+      lastReminderAt: notes.lastReminderAt || null,
+      lastMorningDate: notes.lastMorningDate || null,
+      reminderTimes: settings.reminders.enabled ? reminderTimes(settings.reminders) : [],
+      timezone: settings.timezone,
       pushSubscriptions: subs.length,
       pushConfigured: ctx.push.enabled,
     });
@@ -115,11 +121,16 @@ export function createApp(ctx) {
     return json(200, { ok: true });
   });
   route("POST", "/api/push/test", async ({ body }) => {
-    const { kind } = parseBody(body);
-    const payload = kind === "jai"
-      ? { title: "Jai Shree Ram", body: "Tap for a quiet moment 🙏", url: "/#/jai", tag: "jai-shree-ram" }
-      : { title: "My Flower World 🌷", body: "Notifications are working.", url: "/#/settings", tag: "test" };
-    const res = await ctx.push.notifyAll(payload);
+    const { kind, date } = parseBody(body);
+    // The real notification text: "morning" sends the given day's sloka (the
+    // phone sends its own local date), "jai" the reminder.
+    const payload =
+      kind === "jai"
+        ? jaiPayload()
+        : kind === "morning"
+          ? morningPayload(isDateKey(date) ? date : localParts(new Date(), (await getSettings(store)).timezone).date)
+          : { title: "My Flower World 🌷", body: "Notifications are working.", url: "/#/settings", tag: "test" };
+    const res = await ctx.push.notifyAll(payload, DELIVERY.test);
     if (res.skipped) throw new HttpError(503, res.skipped);
     if (!res.subscriptions) throw new HttpError(409, "No device is subscribed yet. Enable notifications first.");
     return json(200, res);

@@ -1,6 +1,7 @@
 // Pure scheduling rules, shared by the scheduler and the status endpoint.
-// The scheduler wakes every 15 minutes, so a small slack keeps a 4-hour
-// reminder from slipping to 4h15m.
+// The scheduler wakes every 5 minutes on Netlify (15 on AWS, 1 locally).
+// All times are local wall-clock times in the user's timezone (synced from the
+// phone), computed with Intl, so daylight saving changes are handled.
 const HOUR = 3600_000;
 export const TICK_SLACK_MS = 8 * 60_000;
 
@@ -24,31 +25,71 @@ const toMinutes = (hhmm) => {
   return h * 60 + m;
 };
 
+const pad = (n) => String(n).padStart(2, "0");
+const hhmm = (minutes) => `${pad(Math.floor(minutes / 60) % 24)}:${pad(minutes % 60)}`;
+
 // Quiet hours may wrap midnight (22:00 -> 07:00). Equal start/end = no quiet hours.
-export function isQuietHours(date, timeZone, quietStart, quietEnd) {
+export function isQuietMinutes(minutes, quietStart, quietEnd) {
   const start = toMinutes(quietStart);
   const end = toMinutes(quietEnd);
   if (start === end) return false;
-  const now = localParts(date, timeZone).minutes;
-  return start < end ? now >= start && now < end : now >= start || now < end;
+  return start < end ? minutes >= start && minutes < end : minutes >= start || minutes < end;
 }
 
-export function reminderDue({ settings, state, now }) {
+export function isQuietHours(date, timeZone, quietStart, quietEnd) {
+  return isQuietMinutes(localParts(date, timeZone).minutes, quietStart, quietEnd);
+}
+
+// A reminder that is this late is skipped rather than sent (the phone was
+// unreachable, or the clock jumped forward for daylight saving).
+export const REMINDER_WINDOW_MIN = 90;
+
+// Jai Shree Ram reminders run on fixed local clock times, counted from the end
+// of quiet hours: with quiet hours 22:00-07:00 and every 4 hours, that is
+// 07:00, 11:00, 15:00 and 19:00, every day. Fixed times don't drift, follow
+// daylight saving (wall-clock times), and give each reminder a key
+// ("2026-03-08 11:00") so it can only ever be sent once.
+//
+// Returns { key, time } when a reminder is due now, otherwise null.
+export function reminderSlotDue({ settings, state, now }) {
   const r = settings.reminders;
-  if (!r.enabled) return false;
-  if (isQuietHours(now, settings.timezone, r.quietStart, r.quietEnd)) return false;
-  const last = state.lastReminderAt ? Date.parse(state.lastReminderAt) : 0;
-  return now.getTime() - last >= r.intervalHours * HOUR - TICK_SLACK_MS;
+  if (!r.enabled) return null;
+  const { minutes } = localParts(now, settings.timezone);
+  const anchor = toMinutes(r.quietEnd);
+  const step = r.intervalHours * 60;
+  const sinceAnchor = (minutes - anchor + 1440) % 1440;
+  const slot = Math.floor(sinceAnchor / step) * step; // minutes after the anchor
+  const late = sinceAnchor - slot;
+  if (late >= REMINDER_WINDOW_MIN) return null;
+  const slotMinutes = (anchor + slot) % 1440;
+  if (isQuietMinutes(slotMinutes, r.quietStart, r.quietEnd)) return null;
+  // The slot's own calendar date (a 00:30 check may belong to a 23:00 slot).
+  const slotDate = localParts(new Date(now.getTime() - late * 60_000), settings.timezone).date;
+  const key = `${slotDate} ${hhmm(slotMinutes)}`;
+  if (state.lastReminderSlot === key) return null;
+  return { key, time: hhmm(slotMinutes) };
+}
+
+// The next reminder times (for the Reminders screen).
+export function reminderTimes(reminders) {
+  const anchor = toMinutes(reminders.quietEnd);
+  const step = reminders.intervalHours * 60;
+  const out = [];
+  for (let m = 0; m < 1440; m += step) {
+    const t = (anchor + m) % 1440;
+    if (!isQuietMinutes(t, reminders.quietStart, reminders.quietEnd)) out.push(hhmm(t));
+  }
+  return out;
 }
 
 // Morning sloka notification: once per local day, within 3 hours after the chosen time.
 export function morningDue({ settings, state, now }) {
   const m = settings.morning;
-  if (!m.enabled) return false;
+  if (!m.enabled) return null;
   const { date, minutes } = localParts(now, settings.timezone);
-  if (state.lastMorningDate === date) return false;
+  if (state.lastMorningDate === date) return null;
   const target = toMinutes(m.time);
-  return minutes >= target && minutes < target + 180;
+  return minutes >= target && minutes < target + 180 ? { date } : null;
 }
 
 export function nextGenerationAt({ settings, state }) {

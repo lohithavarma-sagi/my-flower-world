@@ -184,23 +184,113 @@ test("settings: automatic generation, frequency, pause/resume", async ({ page })
   await noHorizontalOverflow(page);
 });
 
-test("reminders: frequency and quiet hours persist; invalid values rejected by server", async ({ page, request }) => {
+test("notifications page: morning time, Jai Shree Ram schedule and quiet hours persist", async ({ page, request }) => {
   await page.goto("/#/reminders");
-  const form = page.locator("form.form");
-  await form.locator("select[name=intervalHours]").selectOption("3");
-  await form.locator("input[name=quietStart]").fill("21:30");
-  await form.locator("input[name=quietEnd]").fill("06:45");
-  await form.getByRole("button", { name: "Save reminder settings" }).click();
+  const morning = page.locator("form.morning-form");
+  await morning.locator("input[name=time]").fill("06:40");
+  await morning.getByRole("button", { name: "Save" }).click();
+  await expect(page.locator(".toast").last()).toContainText(/Morning sloka|turned off/);
+
+  const jai = page.locator("form.jai-form");
+  await jai.locator("select[name=intervalHours]").selectOption("3");
+  await jai.locator("input[name=quietStart]").fill("21:30");
+  await jai.locator("input[name=quietEnd]").fill("06:45");
+  await expect(jai.locator(".times-preview")).toContainText(/Each day at/);
+  await jai.getByRole("button", { name: "Save" }).click();
   await expect(page.locator(".toast").last()).toBeVisible();
   await page.reload();
+  await expect(page.locator("form.morning-form input[name=time]")).toHaveValue("06:40");
   await expect(page.locator("select[name=intervalHours]")).toHaveValue("3");
   await expect(page.locator("input[name=quietStart]")).toHaveValue("21:30");
+  // 06:45 + every 3 h, outside 21:30-06:45: 06:45, 09:45, 12:45, 15:45, 18:45
+  await expect(page.locator(".times-preview")).toContainText(/6:45.*9:45.*12:45.*3:45.*6:45/);
+
+  // Test buttons explain what to do when this device isn't subscribed yet.
+  await page.getByRole("button", { name: "Send a test" }).first().click();
+  await expect(page.locator(".toast").last()).toContainText(/subscribed|Enable|configured/i);
 
   const bad = await request.put("/api/settings", { data: { reminders: { intervalHours: 40 } } });
   expect(bad.status()).toBe(400);
-  // Restore the default.
-  await request.put("/api/settings", { data: { reminders: { intervalHours: 4 } } });
+  await request.put("/api/settings", { data: { reminders: { intervalHours: 4, quietStart: "22:00", quietEnd: "07:00" }, morning: { time: "07:00" } } });
   await noHorizontalOverflow(page);
+});
+
+test("morning notification link opens that day's sloka, then the bouquet", async ({ page }) => {
+  const data = await (await page.request.get("/data/gita-verses.json")).json();
+  const { verseForDate } = await import("../../frontend/js/lib/verse.js");
+  for (const day of ["2027-01-10", "2027-01-11"]) {
+    const v = verseForDate(data.verses, day);
+    await page.goto(`/#/sloka/${day}`);
+    const card = page.locator(".verse-card");
+    await expect(card.locator(".verse-ref")).toHaveText(`Bhagavad Gita · Chapter ${v.chapter}, Verse ${v.verse}`);
+    await expect(card.locator(".sanskrit")).toContainText(v.sanskrit.split("\n")[0].trim());
+    await expect(card.locator(".translit")).not.toBeEmpty();
+    await expect(card.locator(".meaning")).toHaveText(v.meaning);
+    await expect(card.locator(".eyebrow").first()).toContainText(day === "2027-01-10" ? /Sunday.*(January 10|10 January)/ : /Monday.*(January 11|11 January)/);
+  }
+  await page.locator(".home").click();
+  await expect(page.locator(".home")).toHaveClass(/stage-bouquet/);
+  // Today's link shows the same verse as Home.
+  const today = await page.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; });
+  await page.goto("/");
+  const homeRef = await page.locator(".verse-ref").textContent();
+  await page.goto(`/#/sloka/${today}`);
+  await expect(page.locator(".verse-ref")).toHaveText(homeRef);
+  await expect(page.locator(".eyebrow.subtle")).toContainText("Today's sloka");
+});
+
+test("a notification tap that launches the app lands on the right screen", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  // What the service worker saves when a notification is tapped.
+  const save = (url, at) =>
+    page.evaluate(async ([url, at]) => {
+      const c = await caches.open("mfw-nav");
+      await c.put("/__pending-route", new Response(JSON.stringify({ url, at })));
+    }, [url, at]);
+  await save(`${new URL(page.url()).origin}/#/sloka/2027-01-10`, Date.now());
+  await page.goto("/"); // iOS may open the app at its start page
+  await expect(page).toHaveURL(/#\/sloka\/2027-01-10$/);
+  await expect(page.locator(".verse-card")).toBeVisible();
+  // Used once: reopening doesn't redirect again. A stale tap is ignored.
+  await page.goto("/#/mantra");
+  await expect(page).toHaveURL(/#\/mantra$/);
+  await save(`${new URL(page.url()).origin}/#/sloka/2027-01-11`, Date.now() - 10 * 60_000);
+  await page.goto("/#/collection");
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/#\/collection$/);
+});
+
+test("service worker shows both notifications exactly as the server writes them", async ({ page, context }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-chrome", "Push delivery is simulated through Chrome DevTools");
+  await context.grantPermissions(["notifications"]);
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  const { morningPayload, jaiPayload } = await import("../../backend/src/services/notifications.js");
+  const cdp = await context.newCDPSession(page);
+  const regs = [];
+  cdp.on("ServiceWorker.workerRegistrationUpdated", (e) => regs.push(...e.registrations));
+  await cdp.send("ServiceWorker.enable");
+  await expect.poll(() => regs.length).toBeGreaterThan(0);
+  const origin = new URL(page.url()).origin;
+  const deliver = (payload) =>
+    cdp.send("ServiceWorker.deliverPushMessage", { origin, registrationId: regs[0].registrationId, data: JSON.stringify(payload) });
+  const shown = () =>
+    page.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map((n) => ({ title: n.title, body: n.body, tag: n.tag, url: n.data?.url })));
+
+  const morning = morningPayload("2027-01-10");
+  await deliver(morning);
+  await deliver(morning); // a duplicate delivery replaces, never stacks
+  await expect.poll(async () => (await shown()).filter((n) => n.tag === morning.tag).length).toBe(1);
+  const m = (await shown()).find((n) => n.tag === morning.tag);
+  expect(m).toEqual({ title: morning.title, body: morning.body, tag: morning.tag, url: "/#/sloka/2027-01-10" });
+
+  const jai = jaiPayload("2027-01-10 11:00");
+  await deliver(jai);
+  await expect.poll(async () => (await shown()).some((n) => n.tag === jai.tag)).toBe(true);
+  const j = (await shown()).find((n) => n.tag === jai.tag);
+  expect(j.title).toBe("Jai Shree Ram");
+  expect(j.body).toBe("");
 });
 
 test("every tab renders without errors", async ({ page }) => {

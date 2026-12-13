@@ -16,7 +16,8 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL: "http://127.0.0.1:5199", trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [
-    { name: "desktop-chrome", use: { ...devices["Desktop Chrome"] } },
+    // Full Chromium (not the lightweight headless shell), which can show notifications.
+    { name: "desktop-chrome", use: { ...devices["Desktop Chrome"], channel: "chromium" } },
     { name: "iphone-14", use: { ...devices["iPhone 14"] } },
   ],
   webServer: {

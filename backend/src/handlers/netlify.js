@@ -1,7 +1,7 @@
 // Shared code for the Netlify Functions in netlify/functions/.
 //   api.mjs               -> /api/* and /media/* (synchronous, 60 s limit)
 //   worker-background.mjs -> runs jobs and the scheduler tick (15 min limit)
-//   tick.mjs              -> scheduled every 15 minutes; hands off to the worker
+//   tick.mjs              -> scheduled every 5 minutes; hands off to the worker
 // Long work goes to the background function, the same way the AWS API
 // Lambda invokes the worker Lambda.
 import { createHmac, timingSafeEqual } from "node:crypto";

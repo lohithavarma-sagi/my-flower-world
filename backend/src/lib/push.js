@@ -22,10 +22,11 @@ export function createPush(config, store, { sender } = {}) {
   const enabled = Boolean(config.vapidPublicKey && config.vapidPrivateKey);
   const send =
     sender ||
-    ((sub, payload) =>
+    ((sub, payload, opts = {}) =>
       webpush.sendNotification(sub, payload, {
-        TTL: 60 * 60,
-        urgency: "normal",
+        TTL: opts.ttl ?? 60 * 60,
+        urgency: opts.urgency || "normal",
+        ...(opts.topic ? { topic: opts.topic } : {}),
         vapidDetails: {
           subject: config.vapidSubject,
           publicKey: config.vapidPublicKey,
@@ -36,8 +37,8 @@ export function createPush(config, store, { sender } = {}) {
   return {
     enabled: enabled || Boolean(sender),
     publicKey: config.vapidPublicKey,
-    // payload: { title, body, url, tag }
-    async notifyAll(payload) {
+    // payload: { title, body, url, tag }; options: { ttl, urgency, topic }
+    async notifyAll(payload, options = {}) {
       if (!enabled && !sender) return { sent: 0, failed: 0, skipped: "Push is not configured (no VAPID keys)." };
       const subs = await store.query("PUSHSUB#");
       let sent = 0;
@@ -45,7 +46,7 @@ export function createPush(config, store, { sender } = {}) {
       await Promise.all(
         subs.map(async (item) => {
           try {
-            await send(item.subscription, JSON.stringify(payload));
+            await send(item.subscription, JSON.stringify(payload), options);
             sent++;
           } catch (err) {
             failed++;

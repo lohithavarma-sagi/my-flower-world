@@ -1,6 +1,6 @@
 // Service worker: offline app shell, push notifications, and notification taps
 // that open the right screen (e.g. the Jai Shree Ram interaction).
-const VERSION = "mfw-v2";
+const VERSION = "mfw-v3";
 const SHELL = [
   "/",
   "/index.html",
@@ -34,7 +34,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== "mfw-media" && k !== "mfw-fonts").map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== "mfw-media" && k !== "mfw-fonts" && k !== "mfw-nav").map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -83,6 +83,8 @@ async function cacheFirst(cacheName, req) {
   return res;
 }
 
+// Push: show the notification exactly as the server wrote it. iOS shows the
+// app icon, the title in bold and the body below it.
 self.addEventListener("push", (event) => {
   let data = {};
   try {
@@ -90,23 +92,32 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { title: "My Flower World", body: event.data?.text() };
   }
-  const title = data.title || "My Flower World";
-  event.waitUntil(
-    self.registration.showNotification(title, {
-      body: data.body || "",
-      icon: "/icons/icon-192.png",
-      badge: "/icons/icon-192.png",
-      tag: data.tag,
-      data: { url: data.url || "/#/" },
-    }),
-  );
+  const options = {
+    icon: "/icons/icon-192.png",
+    badge: "/icons/icon-192.png",
+    tag: data.tag, // same tag = replaces, never stacks a duplicate
+    renotify: false,
+    data: { url: data.url || "/#/", kind: data.kind || "other" },
+  };
+  if (data.body) options.body = data.body;
+  event.waitUntil(self.registration.showNotification(data.title || "My Flower World", options));
 });
+
+// Where a tapped notification should take the app. Saved first, so even if
+// iOS opens the app at its start page the app still finds the right screen
+// (see takePendingRoute in js/app.js).
+const NAV_CACHE = "mfw-nav";
+async function rememberTarget(url) {
+  const cache = await caches.open(NAV_CACHE);
+  await cache.put("/__pending-route", new Response(JSON.stringify({ url, at: Date.now() }), { headers: { "content-type": "application/json" } }));
+}
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const target = new URL(event.notification.data?.url || "/#/", self.location.origin).href;
   event.waitUntil(
     (async () => {
+      await rememberTarget(target);
       const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       for (const client of windows) {
         if (new URL(client.url).origin === self.location.origin) {

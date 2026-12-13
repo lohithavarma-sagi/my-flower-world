@@ -1,40 +1,53 @@
-// The scheduler tick. EventBridge Scheduler runs it every 15 minutes on AWS;
-// the local dev server runs it every minute. It decides, from settings and
+// The scheduler tick. Netlify runs it every 5 minutes, EventBridge Scheduler
+// every 15 on AWS, the local dev server every minute. It decides, from settings and
 // state, whether to send a reminder, the morning sloka nudge, or to
 // generate a bouquet. It is safe to run more often than needed.
 import { withDefaults } from "../lib/settings.js";
-import { generationDue, morningDue, reminderDue, retryDelayMs, localParts } from "../lib/schedule.js";
+import { generationDue, morningDue, reminderSlotDue, retryDelayMs } from "../lib/schedule.js";
+import { jaiPayload, morningPayload, DELIVERY } from "./notifications.js";
 import { generateBouquet } from "./bouquets.js";
 import { friendlyError } from "./jobs.js";
 
 export async function runTick(ctx, now = new Date()) {
   const settings = withDefaults((await ctx.store.get("SETTINGS"))?.settings);
   const state = (await ctx.store.get("STATE")) || { sk: "STATE" };
+  // Notification records live in their own item, so a long bouquet run that
+  // saves STATE at the end can never overwrite them.
+  const notes = (await ctx.store.get("NOTIFY")) || {
+    sk: "NOTIFY",
+    lastReminderSlot: state.lastReminderSlot,
+    lastReminderAt: state.lastReminderAt,
+    lastMorningDate: state.lastMorningDate,
+  };
   const done = [];
 
-  if (reminderDue({ settings, state, now })) {
-    const res = await ctx.push.notifyAll({
-      title: "Jai Shree Ram",
-      body: "Tap for a quiet moment 🙏",
-      url: "/#/jai",
-      tag: "jai-shree-ram",
-    });
-    state.lastReminderAt = now.toISOString();
-    done.push({ reminder: res });
+  // Notifications are recorded as sent *before* they go out. If this run is
+  // retried or overlaps another, a reminder can be missed at worst, but never
+  // sent twice.
+  const reminder = reminderSlotDue({ settings, state: notes, now });
+  if (reminder) {
+    notes.lastReminderSlot = reminder.key;
+    notes.lastReminderAt = now.toISOString();
+    await ctx.store.put(notes);
+    const res = await ctx.push.notifyAll(jaiPayload(reminder.key), DELIVERY.jai);
+    done.push({ reminder: reminder.key, ...res });
   }
 
-  if (morningDue({ settings, state, now })) {
-    const res = await ctx.push.notifyAll({
-      title: "Your sloka for today 🌅",
-      body: "A verse from the Bhagavad Gita is waiting for you.",
-      url: "/#/",
-      tag: "morning-sloka",
-    });
-    state.lastMorningDate = localParts(now, settings.timezone).date;
-    done.push({ morning: res });
+  const morning = morningDue({ settings, state: notes, now });
+  if (morning) {
+    notes.lastMorningDate = morning.date;
+    await ctx.store.put(notes);
+    const payload = morningPayload(morning.date);
+    const res = await ctx.push.notifyAll(payload, DELIVERY.morning);
+    done.push({ morning: morning.date, verse: payload.verseId, ...res });
   }
 
-  if (generationDue({ settings, state, now })) {
+  // A bouquet run is marked as started, so a run that overlaps it (real AI
+  // images can take minutes) doesn't start a second one.
+  const running = state.generatingSince && now.getTime() - Date.parse(state.generatingSince) < 15 * 60_000;
+  if (!running && generationDue({ settings, state, now })) {
+    state.generatingSince = now.toISOString();
+    await ctx.store.put(state);
     try {
       const bouquet = await generateBouquet(ctx, { trigger: "auto" });
       state.lastGeneratedAt = now.toISOString();
@@ -47,7 +60,7 @@ export async function runTick(ctx, now = new Date()) {
           body: bouquet.name,
           url: `/#/collection/${bouquet.id}`,
           tag: "bouquet-ready",
-        });
+        }, DELIVERY.bouquet);
       }
       done.push({ generated: bouquet.id });
     } catch (err) {
@@ -59,6 +72,8 @@ export async function runTick(ctx, now = new Date()) {
         : retryDelayMs(state.generationFailures);
       state.nextRetryAt = new Date(now.getTime() + delay).toISOString();
       done.push({ generationError: state.lastGenerationError.message });
+    } finally {
+      delete state.generatingSince;
     }
   }
 

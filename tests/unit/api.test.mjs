@@ -12,6 +12,8 @@ import { createMockImage } from "../../backend/src/providers/image-mock.js";
 import { ProviderError } from "../../backend/src/providers/errors.js";
 import { runJob } from "../../backend/src/services/jobs.js";
 import { runTick } from "../../backend/src/services/tick.js";
+import { verseForDate } from "../../frontend/js/lib/verse.js";
+import gita from "../../backend/src/data/gita-verses.js";
 
 // A minimal valid PNG header followed by padding is enough for the server's checks.
 const fakePng = (n) => Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(200, n)]).toString("base64");
@@ -25,9 +27,10 @@ async function setup({ accessKey = "", providers, sent } = {}) {
     vapidPublicKey: "BPUBLIC", vapidPrivateKey: "", vapidSubject: "https://example.com",
   };
   let ctx;
-  const sender = async (sub, payload) => {
+  const sender = async (sub, payload, options) => {
     if (sub.endpoint.includes("gone")) throw Object.assign(new Error("gone"), { statusCode: 410 });
-    sent?.push({ endpoint: sub.endpoint, payload: JSON.parse(payload) });
+    if (sub.endpoint.includes("crash")) throw Object.assign(new Error("network down"), { statusCode: 503 });
+    sent?.push({ endpoint: sub.endpoint, payload: JSON.parse(payload), options });
   };
   ctx = await createContext({
     config,
@@ -195,14 +198,14 @@ test("scheduler tick: reminders, auto generation with notification, failure back
       reminders: { enabled: true, intervalHours: 4, quietStart: "22:00", quietEnd: "07:00" },
       generation: { enabled: true, intervalHours: 6 },
     });
-    const t0 = new Date("2027-03-01T10:00:00Z");
+    const t0 = new Date("2027-03-01T11:00:00Z"); // the 11:00 reminder time
     const done = await runTick(ctx, t0);
     assert.ok(done.some((d) => d.reminder));
     assert.ok(done.some((d) => d.generated));
     assert.deepEqual(sent.map((s) => s.payload.title), ["Jai Shree Ram", "A new bouquet is ready 💐"]);
 
     // 2 hours later: nothing due.
-    assert.deepEqual(await runTick(ctx, new Date("2027-03-01T12:00:00Z")), []);
+    assert.deepEqual(await runTick(ctx, new Date("2027-03-01T13:00:00Z")), []);
 
     // Quiet hours (23:00): no reminder even though 4h passed... generation still runs after 6h? not yet (13h since).
     fail = true;
@@ -226,6 +229,96 @@ test("scheduler tick: reminders, auto generation with notification, failure back
     const paused = await runTick(ctx, new Date("2027-03-03T12:00:00Z"));
     assert.ok(!paused.some((d) => d.generated));
     assert.ok(paused.some((d) => d.reminder));
+  } finally {
+    await cleanup();
+  }
+});
+
+test("morning sloka notification: that day's verse, opens that day's sloka", async () => {
+  const sent = [];
+  const { ctx, call, cleanup } = await setup({ sent });
+  try {
+    await call("POST", "/api/push/subscribe", { subscription: { endpoint: "https://push.example/ok", keys: { p256dh: "k", auth: "a" } } });
+    await call("PUT", "/api/settings", { timezone: "America/Toronto", morning: { enabled: true, time: "06:45" } });
+    // 06:45 EST on 2027-01-10 = 11:45 UTC. Ticks every 5 minutes for the whole day.
+    for (let t = Date.parse("2027-01-10T05:00:00Z"); t < Date.parse("2027-01-11T05:00:00Z"); t += 5 * 60_000) await runTick(ctx, new Date(t));
+    assert.equal(sent.length, 1, "exactly one morning notification");
+    const { payload, options } = sent[0];
+    const verse = verseForDate(gita.verses, "2027-01-10");
+    assert.equal(payload.url, "/#/sloka/2027-01-10");
+    assert.equal(payload.tag, "sloka-2027-01-10");
+    assert.match(payload.title, /^🌸 Today's sloka · \p{Lu}/u);
+    assert.ok(payload.body.startsWith(verse.sanskrit.split("\n")[0]), "body starts with the Sanskrit");
+    assert.match(payload.body, new RegExp(`Gita ${verse.chapter}\\.${verse.verse}$`));
+    assert.ok(payload.body.length < 260);
+    assert.equal(options.urgency, "high");
+    assert.equal(options.topic, "morning-sloka");
+    // The test button sends the same notification for the phone's date.
+    const r = await call("POST", "/api/push/test", { kind: "morning", date: "2027-01-10" });
+    assert.equal(r.status, 200);
+    assert.deepEqual(sent[1].payload, payload);
+  } finally {
+    await cleanup();
+  }
+});
+
+test("a notification is never sent twice, even if a run fails halfway and is retried", async () => {
+  const sent = [];
+  const { ctx, call, cleanup } = await setup({ sent });
+  try {
+    await call("POST", "/api/push/subscribe", { subscription: { endpoint: "https://push.example/ok", keys: { p256dh: "k", auth: "a" } } });
+    await call("PUT", "/api/settings", {
+      timezone: "UTC",
+      reminders: { enabled: true, intervalHours: 4, quietStart: "22:00", quietEnd: "07:00" },
+      morning: { enabled: true, time: "07:00" },
+    });
+    const now = new Date("2027-05-02T07:02:00Z");
+    const realNotify = ctx.push.notifyAll;
+    ctx.push.notifyAll = async () => { throw new Error("function crashed mid-send"); };
+    await assert.rejects(runTick(ctx, now));
+    ctx.push.notifyAll = realNotify;
+    // The retry (Netlify retries failed background functions) sends nothing again.
+    const again = await runTick(ctx, now);
+    assert.ok(!again.some((d) => d.reminder), "reminder already claimed");
+    // Next reminder time: sent once, even with extra runs in the same window.
+    for (const t of ["11:01", "11:06", "11:31", "12:20"]) await runTick(ctx, new Date(`2027-05-02T${t}:00Z`));
+    const keys = sent.filter((x) => x.payload.tag?.startsWith("jai-")).map((x) => x.payload.tag);
+    assert.deepEqual(keys, ["jai-2027-05-02 11:00"]);
+    // Jai Shree Ram says exactly that.
+    const jai = sent.find((x) => x.payload.tag?.startsWith("jai-")).payload;
+    assert.equal(jai.title, "Jai Shree Ram");
+    assert.equal(jai.body, "");
+  } finally {
+    await cleanup();
+  }
+});
+
+test("a slow bouquet run never overlaps with another, and never erases notification records", async () => {
+  const sent = [];
+  let release;
+  const gate = new Promise((r) => (release = r));
+  const mockImage = createMockImage();
+  const slowImage = { name: "slow", generate: async (args) => { await gate; return mockImage.generate(args); } };
+  const { ctx, call, cleanup } = await setup({ sent, providers: { text: createMockText(), image: slowImage } });
+  try {
+    await call("POST", "/api/push/subscribe", { subscription: { endpoint: "https://push.example/ok", keys: { p256dh: "k", auth: "a" } } });
+    await call("PUT", "/api/settings", {
+      timezone: "UTC",
+      reminders: { enabled: true, intervalHours: 4, quietStart: "22:00", quietEnd: "07:00" },
+      generation: { enabled: true, intervalHours: 6 },
+      notifyOnBouquet: false,
+    });
+    const first = runTick(ctx, new Date("2027-05-02T10:58:00Z")); // starts a slow bouquet
+    await new Promise((r) => setTimeout(r, 50));
+    const second = await runTick(ctx, new Date("2027-05-02T11:03:00Z")); // sends the 11:00 reminder meanwhile
+    assert.ok(!second.some((d) => d.generated), "no second bouquet while one is running");
+    assert.ok(second.some((d) => d.reminder));
+    release();
+    assert.ok((await first).some((d) => d.generated));
+    assert.equal((await call("GET", "/api/bouquets")).body.total, 1);
+    // The slow run saved its state at the end; the reminder record survived.
+    await runTick(ctx, new Date("2027-05-02T11:08:00Z"));
+    assert.equal(sent.filter((x) => x.payload.title === "Jai Shree Ram").length, 1);
   } finally {
     await cleanup();
   }

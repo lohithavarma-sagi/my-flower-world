@@ -6,6 +6,7 @@ import { cachedSettings, getSettings, updateSettings } from "./lib/settings.js";
 
 const PAGES = {
   home: { load: () => import("./pages/home.js"), theme: "dark", immersive: true },
+  sloka: { load: () => import("./pages/home.js"), theme: "dark", immersive: true }, // #/sloka/YYYY-MM-DD
   jai: { load: () => import("./pages/jai.js"), theme: "night", immersive: true },
   reminders: { load: () => import("./pages/reminders.js"), theme: "dark" },
   mantra: { load: () => import("./pages/mantra.js"), theme: "dark" },
@@ -108,7 +109,8 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-// Keep the server's timezone in step with the phone, for quiet hours and the morning sloka.
+// Keep the server's timezone in step with the phone, for quiet hours and the
+// morning sloka. Checked on every launch, so travel and timezone changes follow you.
 async function syncTimezone() {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -119,5 +121,45 @@ async function syncTimezone() {
   }
 }
 
+// A notification tap that launched the app: the service worker saved where to
+// go. Used once, and only if recent, so an old tap never redirects later.
+export async function takePendingRoute() {
+  if (!("caches" in window)) return null;
+  try {
+    const cache = await caches.open("mfw-nav");
+    const res = await cache.match("/__pending-route");
+    if (!res) return null;
+    await cache.delete("/__pending-route");
+    const { url, at } = await res.json();
+    if (Date.now() - at > 2 * 60_000) return null;
+    return new URL(url, location.origin).hash || "#/";
+  } catch {
+    return null;
+  }
+}
+
+async function followPendingRoute() {
+  const hash = await takePendingRoute();
+  if (hash && hash !== location.hash) navigate(hash, { replace: true });
+}
+
+// Keep this device's push subscription registered with the server. iOS can
+// renew a subscription quietly; re-sending it on every launch means
+// notifications keep arriving without you having to re-enable them.
+async function refreshPush() {
+  try {
+    if (!("Notification" in window) || Notification.permission !== "granted" || !load("accessKey", "")) return;
+    const { enablePush } = await import("./lib/push.js");
+    await enablePush({ silent: true });
+  } catch {
+    /* offline, or push not configured */
+  }
+}
+
 render();
+followPendingRoute();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") followPendingRoute();
+});
 syncTimezone();
+refreshPush();

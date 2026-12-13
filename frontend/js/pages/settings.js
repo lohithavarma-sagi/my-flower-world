@@ -1,9 +1,9 @@
-// Settings: automatic bouquet generation, notifications, morning sloka nudge,
+// Settings: automatic bouquet generation, notification summary,
 // connection (access key) and preferences.
 import { api, waitForJob } from "../lib/api.js";
 import { getSettings, updateSettings, fetchSettings } from "../lib/settings.js";
 import { enablePush, disablePush, pushSupport, currentSubscription } from "../lib/push.js";
-import { load, save, remove } from "../lib/storage.js";
+import { load, save } from "../lib/storage.js";
 import { esc, toast, withLoading, formatDateTime, relativeTime } from "../lib/ui.js";
 
 export async function render(root, { navigate }) {
@@ -57,25 +57,17 @@ export async function render(root, { navigate }) {
       <p class="muted small">Server push: ${health.push ? "configured" : "not configured (VAPID keys missing on the server)"} · ${status.pushSubscriptions} device${status.pushSubscriptions === 1 ? "" : "s"} subscribed.</p>
     </div>
 
-    <form class="card glass form morning-form" novalidate>
-      <h2>Morning sloka</h2>
-      <label class="switch-row"><span><strong>Morning notification</strong><small>A gentle nudge to open today's verse</small></span>
-        <input type="checkbox" name="enabled" role="switch" ${settings.morning.enabled ? "checked" : ""} /></label>
-      <label class="field"><span>Time</span><input type="time" name="time" value="${esc(settings.morning.time)}" required /></label>
-      <button class="btn" type="submit">Save</button>
-    </form>
-
     <div class="card glass">
-      <h2>Spiritual reminders</h2>
-      <p class="muted">${settings.reminders.enabled ? `On · every ${settings.reminders.intervalHours} hours · quiet ${esc(settings.reminders.quietStart)}–${esc(settings.reminders.quietEnd)}` : "Off"}</p>
-      <button class="btn" type="button" data-action="reminders">Reminder settings</button>
+      <h2>Notifications</h2>
+      <p class="muted">Morning sloka: ${settings.morning.enabled ? `on · ${esc(settings.morning.time)}` : "off"}<br>
+      Jai Shree Ram: ${settings.reminders.enabled ? `on · every ${settings.reminders.intervalHours} hours · quiet ${esc(settings.reminders.quietStart)}–${esc(settings.reminders.quietEnd)}` : "off"}</p>
+      <button class="btn" type="button" data-action="reminders">Notification settings</button>
     </div>
 
     <div class="card glass">
       <h2>About</h2>
       <p class="muted small">Time zone: ${esc(settings.timezone)} · AI: ${esc(health.providers.text)} text, ${esc(health.providers.image)} images${health.providers.text === "mock" ? " (offline mode — add API keys to use real AI)" : ""}.</p>
       <p class="muted small">Verses: Sanskrit and transliteration from the Gita Supersite (IIT Kanpur); English by Shri Purohit Swami (1935).</p>
-      <button class="btn btn-quiet" type="button" data-action="reset-verse">Reset verse history on this device</button>
     </div>`;
 
   // ---- Generation ----
@@ -146,28 +138,7 @@ export async function render(root, { navigate }) {
       }
     });
 
-  // ---- Morning ----
-  const morning = root.querySelector(".morning-form");
-  morning.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!/^\d{2}:\d{2}$/.test(morning.time.value)) return toast("Please choose a time.", "error");
-    withLoading(morning.querySelector("[type=submit]"), "Saving…", async () => {
-      try {
-        await updateSettings({ morning: { enabled: morning.enabled.checked, time: morning.time.value } });
-        toast("Morning sloka saved 🌅", "success");
-      } catch (err) {
-        toast(err.message, "error");
-      }
-    });
-  });
-  morning.enabled.addEventListener("change", () => morning.requestSubmit());
-
   root.querySelector("[data-action=reminders]").onclick = () => navigate("#/reminders");
-  root.querySelector("[data-action=reset-verse]").onclick = () => {
-    if (!confirm("Forget which verses you've seen on this device? Today's verse may change.")) return;
-    remove("verseState");
-    toast("Verse history cleared", "info");
-  };
 }
 
 function connectionCard() {
