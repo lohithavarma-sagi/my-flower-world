@@ -43,6 +43,8 @@ export function createBlobs(config) {
     };
   }
 
+  // Objects live under "media/" so CloudFront can serve /media/<key> straight from the bucket.
+  const s3Key = (key) => `media/${key}`;
   let s3p;
   const s3 = () =>
     (s3p ??= import("@aws-sdk/client-s3").then((m) => ({ m, client: new m.S3Client({}) })));
@@ -54,7 +56,7 @@ export function createBlobs(config) {
       await client.send(
         new m.PutObjectCommand({
           Bucket: config.mediaBucket,
-          Key: key,
+          Key: s3Key(key),
           Body: buffer,
           ContentType: contentType,
           CacheControl: "public, max-age=31536000, immutable",
@@ -66,7 +68,7 @@ export function createBlobs(config) {
       assertKey(key);
       const { m, client } = await s3();
       try {
-        const out = await client.send(new m.GetObjectCommand({ Bucket: config.mediaBucket, Key: key }));
+        const out = await client.send(new m.GetObjectCommand({ Bucket: config.mediaBucket, Key: s3Key(key) }));
         return { body: Buffer.from(await out.Body.transformToByteArray()), contentType: out.ContentType };
       } catch (err) {
         if (err.name === "NoSuchKey") return null;
@@ -76,7 +78,7 @@ export function createBlobs(config) {
     async delete(key) {
       assertKey(key);
       const { m, client } = await s3();
-      await client.send(new m.DeleteObjectCommand({ Bucket: config.mediaBucket, Key: key }));
+      await client.send(new m.DeleteObjectCommand({ Bucket: config.mediaBucket, Key: s3Key(key) }));
     },
   };
 }
