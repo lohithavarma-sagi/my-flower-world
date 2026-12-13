@@ -1,0 +1,17 @@
+{
+  "name": "my-flower-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A daily Bhagavad Gita sloka, Jai Shree Ram reminders, a personal mantra and AI bouquets — an iPhone-first PWA on AWS.",
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs && npm --prefix backend install",
+    "dev": "node backend/local/server.js",
+    "test": "node --test tests/unit/",
+    "test:e2e": "playwright test",
+    "icons": "node scripts/render-icons.mjs",
+    "gita:build": "node scripts/build-gita-data.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {}
+}

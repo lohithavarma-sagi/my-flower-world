@@ -1,0 +1,604 @@
+{
+  "source": {
+    "sanskrit": "Gita Supersite, IIT Kanpur (via vedicscriptures.github.io)",
+    "transliteration": "IAST, Gita Supersite, IIT Kanpur",
+    "translation": "Shri Purohit Swami, The Geeta (1935) — public domain"
+  },
+  "count": 66,
+  "verses": [
+    {
+      "id": "BG2.14",
+      "chapter": 2,
+      "verse": 14,
+      "theme": "courage",
+      "sanskrit": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत",
+      "transliteration": "mātrāsparśāstu kaunteya śītoṣṇasukhaduḥkhadāḥ |\nāgamāpāyino'nityāstāṃstitikṣasva bhārata",
+      "meaning": "Those external relations which bring cold and heat, pain and happiness, they come and go; they are not permanent. Endure them bravely, O Prince!"
+    },
+    {
+      "id": "BG2.20",
+      "chapter": 2,
+      "verse": 20,
+      "theme": "hope",
+      "sanskrit": "न जायते म्रियते वा कदाचिन्\nनायं भूत्वा भविता वा न भूयः ।\nअजो नित्यः शाश्वतोऽयं पुराणो\nन हन्यते हन्यमाने शरीरे",
+      "transliteration": "na jāyate mriyate vā kadācin nāyaṃ bhūtvā bhavitā vā na bhūyaḥ |\najo nityaḥ śāśvato'yaṃ purāṇo na hanyate hanyamāne śarīre",
+      "meaning": "It was not born; It will never die, nor once having been, can It cease to be. Unborn, Eternal, Ever-enduring, yet Most Ancient, the Spirit dies not when the body is dead."
+    },
+    {
+      "id": "BG2.23",
+      "chapter": 2,
+      "verse": 23,
+      "theme": "hope",
+      "sanskrit": "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।\nन चैनं क्लेदयन्त्यापो न शोषयति मारुतः",
+      "transliteration": "nainaṃ chindanti śastrāṇi nainaṃ dahati pāvakaḥ |\nna cainaṃ kledayantyāpo na śoṣayati mārutaḥ",
+      "meaning": "Weapons cleave It not, fire burns It not, water drenches It not, and wind dries It not."
+    },
+    {
+      "id": "BG2.38",
+      "chapter": 2,
+      "verse": 38,
+      "theme": "peace",
+      "sanskrit": "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ ।\nततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि",
+      "transliteration": "sukhaduḥkhe same kṛtvā lābhālābhau jayājayau |\ntato yuddhāya yujyasva naivaṃ pāpamavāpsyasi",
+      "meaning": "Look upon pleasure and pain, victory and defeat, with an equal eye. Make ready for the combat, and thou shalt commit no sin."
+    },
+    {
+      "id": "BG2.40",
+      "chapter": 2,
+      "verse": 40,
+      "theme": "hope",
+      "sanskrit": "नेहाभिक्रमनाशोऽस्ति प्रत्यवायो न विद्यते ।\nस्वल्पमप्यस्य धर्मस्य त्रायते महतो भयात्",
+      "transliteration": "nehābhikramanāśo'sti pratyavāyo na vidyate |\nsvalpamapyasya dharmasya trāyate mahato bhayāt",
+      "meaning": "On this Path, endeavour is never wasted, nor can it ever be repressed. Even a very little of its practice protects one from great danger."
+    },
+    {
+      "id": "BG2.47",
+      "chapter": 2,
+      "verse": 47,
+      "theme": "self-discipline",
+      "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि",
+      "transliteration": "karmaṇyevādhikāraste mā phaleṣu kadācana |\nmā karmaphalaheturbhūrmā te saṅgo'stvakarmaṇi",
+      "meaning": "But thou hast only the right to work, but none to the fruit thereof. Let not then the fruit of thy action be thy motive; nor yet be thou enamored of inaction."
+    },
+    {
+      "id": "BG2.48",
+      "chapter": 2,
+      "verse": 48,
+      "theme": "peace",
+      "sanskrit": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते",
+      "transliteration": "yogasthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya |\nsiddhyasiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate",
+      "meaning": "Perform all thy actions with mind concentrated on the Divine, renouncing attachment and looking upon success and failure with an equal eye. Spirituality implies equanimity."
+    },
+    {
+      "id": "BG2.50",
+      "chapter": 2,
+      "verse": 50,
+      "theme": "wisdom",
+      "sanskrit": "बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते ।\nतस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम्",
+      "transliteration": "buddhiyukto jahātīha ubhe sukṛtaduṣkṛte |\ntasmādyogāya yujyasva yogaḥ karmasu kauśalam",
+      "meaning": "When a man attains to Pure Reason, he renounces in this world the results of good and evil alike. Cling thou to Right Action. Spirituality is the real art of living."
+    },
+    {
+      "id": "BG2.55",
+      "chapter": 2,
+      "verse": 55,
+      "theme": "peace",
+      "sanskrit": "श्रीभगवानुवाच ।\nप्रजहाति यदा कामान्सर्वान्पार्थ मनोगतान् ।\nआत्मन्येवात्मना तुष्टः स्थितप्रज्ञस्तदोच्यते",
+      "transliteration": "śrībhagavānuvāca |\nprajahāti yadā kāmānsarvānpārtha manogatān |\nātmanyevātmanā tuṣṭaḥ sthitaprajñastadocyate",
+      "meaning": "When a man has given up the desires of his heart and is satisfied with the Self alone, be sure that he has reached the highest state."
+    },
+    {
+      "id": "BG2.56",
+      "chapter": 2,
+      "verse": 56,
+      "theme": "peace",
+      "sanskrit": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः ।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते",
+      "transliteration": "duḥkheṣvanudvignamanāḥ sukheṣu vigataspṛhaḥ |\nvītarāgabhayakrodhaḥ sthitadhīrmunirucyate",
+      "meaning": "The sage, whose mind is unruffled in suffering, whose desire is not roused by enjoyment, who is without attachment, anger or fear - take him to be one who stands at that lofty level."
+    },
+    {
+      "id": "BG2.64",
+      "chapter": 2,
+      "verse": 64,
+      "theme": "self-discipline",
+      "sanskrit": "रागद्वेषविमुक्तैस्तु विषयानिन्द्रियैश्चरन् | (or वियुक्तैस्तु)\nआत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति",
+      "transliteration": "rāgadveṣavimuktaistu viṣayānindriyaiścaran |\norviyuktaistu ātmavaśyairvidheyātmā prasādamadhigacchati",
+      "meaning": "But the self-controlled soul, who moves amongst sense objects, free from either attachment or repulsion, he wins eternal Peace."
+    },
+    {
+      "id": "BG2.65",
+      "chapter": 2,
+      "verse": 65,
+      "theme": "peace",
+      "sanskrit": "प्रसादे सर्वदुःखानां हानिरस्योपजायते ।\nप्रसन्नचेतसो ह्याशु बुद्धिः पर्यवतिष्ठते",
+      "transliteration": "prasāde sarvaduḥkhānāṃ hānirasyopajāyate |\nprasannacetaso hyāśu buddhiḥ paryavatiṣṭhate",
+      "meaning": "Having attained Peace, he becomes free from misery; for when the mind gains peace, right discrimination follows."
+    },
+    {
+      "id": "BG2.70",
+      "chapter": 2,
+      "verse": 70,
+      "theme": "peace",
+      "sanskrit": "आपूर्यमाणमचलप्रतिष्ठं\nसमुद्रमापः प्रविशन्ति यद्वत् ।\nतद्वत्कामा यं प्रविशन्ति सर्वे\nस शान्तिमाप्नोति न कामकामी",
+      "transliteration": "āpūryamāṇamacalapratiṣṭhaṃ samudramāpaḥ praviśanti yadvat |\ntadvatkāmā yaṃ praviśanti sarve sa śāntimāpnoti na kāmakāmī",
+      "meaning": "He attains Peace, into whom desires flow as rivers into the ocean, which though brimming with water remains ever the same; not he whom desire carries away."
+    },
+    {
+      "id": "BG2.71",
+      "chapter": 2,
+      "verse": 71,
+      "theme": "peace",
+      "sanskrit": "विहाय कामान्यः सर्वान्पुमांश्चरति निःस्पृहः ।\nनिर्ममो निरहङ्कारः स शान्तिमधिगच्छति",
+      "transliteration": "vihāya kāmānyaḥ sarvānpumāṃścarati niḥspṛhaḥ |\nnirmamo nirahaṅkāraḥ sa śāntimadhigacchati",
+      "meaning": "He attains Peace who, giving up desire, moves through the world without aspiration, possessing nothing which he can call his own, and free from pride."
+    },
+    {
+      "id": "BG3.19",
+      "chapter": 3,
+      "verse": 19,
+      "theme": "self-discipline",
+      "sanskrit": "तस्मादसक्तः सततं कार्यं कर्म समाचर ।\nअसक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः",
+      "transliteration": "tasmādasaktaḥ satataṃ kāryaṃ karma samācara |\nasakto hyācarankarma paramāpnoti pūruṣaḥ",
+      "meaning": "Therefore do thy duty perfectly, without care for the results, for he who does his duty disinterestedly attains the Supreme."
+    },
+    {
+      "id": "BG3.21",
+      "chapter": 3,
+      "verse": 21,
+      "theme": "kindness",
+      "sanskrit": "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः ।\nस यत्प्रमाणं कुरुते लोकस्तदनुवर्तते",
+      "transliteration": "yadyadācarati śreṣṭhastattadevetaro janaḥ |\nsa yatpramāṇaṃ kurute lokastadanuvartate",
+      "meaning": "For whatever a great man does, others imitate. People conform to the standard which he has set."
+    },
+    {
+      "id": "BG4.7",
+      "chapter": 4,
+      "verse": 7,
+      "theme": "hope",
+      "sanskrit": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्",
+      "transliteration": "yadā yadā hi dharmasya glānirbhavati bhārata |\nabhyutthānamadharmasya tadātmānaṃ sṛjāmyaham",
+      "meaning": "Whenever spirituality decays and materialism is rampant, then, O Arjuna, I reincarnate Myself!"
+    },
+    {
+      "id": "BG4.8",
+      "chapter": 4,
+      "verse": 8,
+      "theme": "hope",
+      "sanskrit": "परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।\nधर्मसंस्थापनार्थाय सम्भवामि युगे युगे",
+      "transliteration": "paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām |\ndharmasaṃsthāpanārthāya sambhavāmi yuge yuge",
+      "meaning": "To protect the righteous, to destroy the wicked and to establish the kingdom of God, I am reborn from age to age."
+    },
+    {
+      "id": "BG4.10",
+      "chapter": 4,
+      "verse": 10,
+      "theme": "devotion",
+      "sanskrit": "वीतरागभयक्रोधा मन्मया मामुपाश्रिताः ।\nबहवो ज्ञानतपसा पूता मद्भावमागताः",
+      "transliteration": "vītarāgabhayakrodhā manmayā māmupāśritāḥ |\nbahavo jñānatapasā pūtā madbhāvamāgatāḥ",
+      "meaning": "Many have merged their existences in Mine, being freed from desire, fear and anger, filled always with Me and purified by the illuminating flame of self-abnegation."
+    },
+    {
+      "id": "BG4.11",
+      "chapter": 4,
+      "verse": 11,
+      "theme": "devotion",
+      "sanskrit": "ये यथा मां प्रपद्यन्ते तांस्तथैव भजाम्यहम् ।\nमम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः",
+      "transliteration": "ye yathā māṃ prapadyante tāṃstathaiva bhajāmyaham |\nmama vartmānuvartante manuṣyāḥ pārtha sarvaśaḥ",
+      "meaning": "Howsoever men try to worship Me, so do I welcome them. By whatever path they travel, it leads to Me at last."
+    },
+    {
+      "id": "BG4.38",
+      "chapter": 4,
+      "verse": 38,
+      "theme": "wisdom",
+      "sanskrit": "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते ।\nतत्स्वयं योगसंसिद्धः कालेनात्मनि विन्दति",
+      "transliteration": "na hi jñānena sadṛśaṃ pavitramiha vidyate |\ntatsvayaṃ yogasaṃsiddhaḥ kālenātmani vindati",
+      "meaning": "There is nothing in the world so purifying as wisdom; and he who is a perfect saint finds that at last in his own Self."
+    },
+    {
+      "id": "BG4.39",
+      "chapter": 4,
+      "verse": 39,
+      "theme": "wisdom",
+      "sanskrit": "श्रद्धावाँल्लभते ज्ञानं तत्परः संयतेन्द्रियः ।\nज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति",
+      "transliteration": "śraddhāvā.Nllabhate jñānaṃ tatparaḥ saṃyatendriyaḥ |\njñānaṃ labdhvā parāṃ śāntimacireṇādhigacchati",
+      "meaning": "He who is full of faith attains wisdom, and he too who can control his senses, having attained that wisdom, he shall ere long attain Supreme Peace."
+    },
+    {
+      "id": "BG5.7",
+      "chapter": 5,
+      "verse": 7,
+      "theme": "kindness",
+      "sanskrit": "योगयुक्तो विशुद्धात्मा विजितात्मा जितेन्द्रियः ।\nसर्वभूतात्मभूतात्मा कुर्वन्नपि न लिप्यते",
+      "transliteration": "yogayukto viśuddhātmā vijitātmā jitendriyaḥ |\nsarvabhūtātmabhūtātmā kurvannapi na lipyate",
+      "meaning": "He who is spiritual, who is pure, who has overcome his senses and his personal self, who has realised his highest Self as the Self of all, such a one, even though he acts, is not bound by his acts."
+    },
+    {
+      "id": "BG5.10",
+      "chapter": 5,
+      "verse": 10,
+      "theme": "peace",
+      "sanskrit": "ब्रह्मण्याधाय कर्माणि सङ्गं त्यक्त्वा करोति यः ।\nलिप्यते न स पापेन पद्मपत्रमिवाम्भसा",
+      "transliteration": "brahmaṇyādhāya karmāṇi saṅgaṃ tyaktvā karoti yaḥ |\nlipyate na sa pāpena padmapatramivāmbhasā",
+      "meaning": "He who dedicates his actions to the Spirit, without any personal attachment to them, he is no more tainted by sin than the water lily is wetted by water."
+    },
+    {
+      "id": "BG5.18",
+      "chapter": 5,
+      "verse": 18,
+      "theme": "kindness",
+      "sanskrit": "विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि ।\nशुनि चैव श्वपाके च पण्डिताः समदर्शिनः",
+      "transliteration": "vidyāvinayasampanne brāhmaṇe gavi hastini |\nśuni caiva śvapāke ca paṇḍitāḥ samadarśinaḥ",
+      "meaning": "Sages look equally upon all, whether he be a minister of learning and humility, or an infidel, or whether it be a cow, an elephant or a dog."
+    },
+    {
+      "id": "BG5.21",
+      "chapter": 5,
+      "verse": 21,
+      "theme": "peace",
+      "sanskrit": "बाह्यस्पर्शेष्वसक्तात्मा विन्दत्यात्मनि यत्सुखम् ।\nस ब्रह्मयोगयुक्तात्मा सुखमक्षयमश्नुते",
+      "transliteration": "bāhyasparśeṣvasaktātmā vindatyātmani yatsukham |\nsa brahmayogayuktātmā sukhamakṣayamaśnute",
+      "meaning": "He finds happiness in his own Self, and enjoys eternal bliss, whose heart does not yearn for the contacts of earth and whose Self is one with the Everlasting."
+    },
+    {
+      "id": "BG5.25",
+      "chapter": 5,
+      "verse": 25,
+      "theme": "kindness",
+      "sanskrit": "लभन्ते ब्रह्मनिर्वाणमृषयः क्षीणकल्मषाः ।\nछिन्नद्वैधा यतात्मानः सर्वभूतहिते रताः",
+      "transliteration": "labhante brahmanirvāṇamṛṣayaḥ kṣīṇakalmaṣāḥ |\nchinnadvaidhā yatātmānaḥ sarvabhūtahite ratāḥ",
+      "meaning": "Sages whose sins have been washed away, whose sense of separateness has vanished, who have subdued themselves, and seek only the welfare of all, come to the Eternal Spirit."
+    },
+    {
+      "id": "BG5.29",
+      "chapter": 5,
+      "verse": 29,
+      "theme": "peace",
+      "sanskrit": "भोक्तारं यज्ञतपसां सर्वलोकमहेश्वरम् ।\nसुहृदं सर्वभूतानां ज्ञात्वा मां शान्तिमृच्छति",
+      "transliteration": "bhoktāraṃ yajñatapasāṃ sarvalokamaheśvaram |\nsuhṛdaṃ sarvabhūtānāṃ jñātvā māṃ śāntimṛcchati",
+      "meaning": "Knowing me as Him who gladly receives all offerings of austerity and sacrifice, as the Might Ruler of all the Worlds and the Friend of all beings, he passes to Eternal Peace."
+    },
+    {
+      "id": "BG6.5",
+      "chapter": 6,
+      "verse": 5,
+      "theme": "courage",
+      "sanskrit": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत् ।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः",
+      "transliteration": "uddharedātmanātmānaṃ nātmānamavasādayet |\nātmaiva hyātmano bandhurātmaiva ripurātmanaḥ",
+      "meaning": "Let him seek liberation by the help of his Highest Self, and let him never disgrace his own Self. For that Self is his only friend; yet it may also be his enemy."
+    },
+    {
+      "id": "BG6.17",
+      "chapter": 6,
+      "verse": 17,
+      "theme": "self-discipline",
+      "sanskrit": "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु ।\nयुक्तस्वप्नावबोधस्य योगो भवति दुःखहा",
+      "transliteration": "yuktāhāravihārasya yuktaceṣṭasya karmasu |\nyuktasvapnāvabodhasya yogo bhavati duḥkhahā",
+      "meaning": "But for him who regulates his food and recreation, who is balanced in action, in sleep and in waking, it shall dispel all unhappiness."
+    },
+    {
+      "id": "BG6.19",
+      "chapter": 6,
+      "verse": 19,
+      "theme": "peace",
+      "sanskrit": "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता ।\nयोगिनो यतचित्तस्य युञ्जतो योगमात्मनः",
+      "transliteration": "yathā dīpo nivātastho neṅgate sopamā smṛtā |\nyogino yatacittasya yuñjato yogamātmanaḥ",
+      "meaning": "The wise man who has conquered his mind and is absorbed in the Self is as a lamp which does not flicker, since it stands sheltered from every wind."
+    },
+    {
+      "id": "BG6.26",
+      "chapter": 6,
+      "verse": 26,
+      "theme": "self-discipline",
+      "sanskrit": "यतो यतो निश्चरति मनश्चञ्चलमस्थिरम् ।\nततस्ततो नियम्यैतदात्मन्येव वशं नयेत्",
+      "transliteration": "yato yato niścarati manaścañcalamasthiram |\ntatastato niyamyaitadātmanyeva vaśaṃ nayet",
+      "meaning": "When the volatile and wavering mind would wander, let him restrain it and bring it again to its allegiance to the Self."
+    },
+    {
+      "id": "BG6.29",
+      "chapter": 6,
+      "verse": 29,
+      "theme": "wisdom",
+      "sanskrit": "सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि ।\nईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः",
+      "transliteration": "sarvabhūtasthamātmānaṃ sarvabhūtāni cātmani |\nīkṣate yogayuktātmā sarvatra samadarśanaḥ",
+      "meaning": "He who experiences the unity of life sees his own Self in all beings, and all beings in his own Self, and looks on everything with an impartial eye."
+    },
+    {
+      "id": "BG6.30",
+      "chapter": 6,
+      "verse": 30,
+      "theme": "devotion",
+      "sanskrit": "यो मां पश्यति सर्वत्र सर्वं च मयि पश्यति ।\nतस्याहं न प्रणश्यामि स च मे न प्रणश्यति",
+      "transliteration": "yo māṃ paśyati sarvatra sarvaṃ ca mayi paśyati |\ntasyāhaṃ na praṇaśyāmi sa ca me na praṇaśyati",
+      "meaning": "He who sees Me in everything and everything in Me, him shall I never forsake, nor shall he lose Me."
+    },
+    {
+      "id": "BG6.32",
+      "chapter": 6,
+      "verse": 32,
+      "theme": "kindness",
+      "sanskrit": "आत्मौपम्येन सर्वत्र समं पश्यति योऽर्जुन ।\nसुखं वा यदि वा दुःखं स योगी परमो मतः",
+      "transliteration": "ātmaupamyena sarvatra samaṃ paśyati yo'rjuna |\nsukhaṃ vā yadi vā duḥkhaṃ sa yogī paramo mataḥ",
+      "meaning": "O Arjuna! He is the perfect saint who, taught by the likeness within himself, sees the same Self everywhere, whether the outer form be pleasurable or painful."
+    },
+    {
+      "id": "BG6.35",
+      "chapter": 6,
+      "verse": 35,
+      "theme": "self-discipline",
+      "sanskrit": "श्रीभगवानुवाच ।\nअसंशयं महाबाहो मनो दुर्निग्रहं चलम् ।\nअभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते",
+      "transliteration": "śrībhagavānuvāca |\nasaṃśayaṃ mahābāho mano durnigrahaṃ calam |\nabhyāsena tu kaunteya vairāgyeṇa ca gṛhyate",
+      "meaning": "Doubtless, O Mighty One, the mind is fickle and exceedingly difficult to restrain, but, O Son of Kunti, with practice and renunciation it can be done."
+    },
+    {
+      "id": "BG6.40",
+      "chapter": 6,
+      "verse": 40,
+      "theme": "hope",
+      "sanskrit": "श्रीभगवानुवाच ।\nपार्थ नैवेह नामुत्र विनाशस्तस्य विद्यते ।\nन हि कल्याणकृत्कश्चिद् दुर्गतिं तात गच्छति",
+      "transliteration": "śrībhagavānuvāca |\npārtha naiveha nāmutra vināśastasya vidyate |\nna hi kalyāṇakṛtkaścid durgatiṃ tāta gacchati",
+      "meaning": "My beloved child! There is no destruction for him, either in this world or in the next. No evil fate awaits him who treads the path of righteousness."
+    },
+    {
+      "id": "BG6.47",
+      "chapter": 6,
+      "verse": 47,
+      "theme": "devotion",
+      "sanskrit": "योगिनामपि सर्वेषां मद्गतेनान्तरात्मना ।\nश्रद्धावान्भजते यो मां स मे युक्ततमो मतः",
+      "transliteration": "yogināmapi sarveṣāṃ madgatenāntarātmanā |\nśraddhāvānbhajate yo māṃ sa me yuktatamo mataḥ",
+      "meaning": "I look upon him as the best of mystics who, full of faith, worshippeth Me and abideth in Me."
+    },
+    {
+      "id": "BG7.19",
+      "chapter": 7,
+      "verse": 19,
+      "theme": "wisdom",
+      "sanskrit": "बहूनां जन्मनामन्ते ज्ञानवान्मां प्रपद्यते ।\nवासुदेवः सर्वमिति स महात्मा सुदुर्लभः",
+      "transliteration": "bahūnāṃ janmanāmante jñānavānmāṃ prapadyate |\nvāsudevaḥ sarvamiti sa mahātmā sudurlabhaḥ",
+      "meaning": "After many lives, at last the wise man realises Me as I am. A man so enlightened that he sees God everywhere is very difficult to find."
+    },
+    {
+      "id": "BG9.22",
+      "chapter": 9,
+      "verse": 22,
+      "theme": "devotion",
+      "sanskrit": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते ।\nतेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्",
+      "transliteration": "ananyāścintayanto māṃ ye janāḥ paryupāsate |\nteṣāṃ nityābhiyuktānāṃ yogakṣemaṃ vahāmyaham",
+      "meaning": "But if a man will meditate on Me and Me alone, and will worship Me always and everywhere, I will take upon Myself the fulfillment of his aspiration, and I will safeguard whatsoever he shall attain."
+    },
+    {
+      "id": "BG9.26",
+      "chapter": 9,
+      "verse": 26,
+      "theme": "devotion",
+      "sanskrit": "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति ।\nतदहं भक्त्युपहृतमश्नामि प्रयतात्मनः",
+      "transliteration": "patraṃ puṣpaṃ phalaṃ toyaṃ yo me bhaktyā prayacchati |\ntadahaṃ bhaktyupahṛtamaśnāmi prayatātmanaḥ",
+      "meaning": "Whatever a man offers to Me, whether it be a leaf, or a flower, or fruit, or water, I accept it, for it is offered with devotion and purity of mind."
+    },
+    {
+      "id": "BG9.27",
+      "chapter": 9,
+      "verse": 27,
+      "theme": "devotion",
+      "sanskrit": "यत्करोषि यदश्नासि यज्जुहोषि ददासि यत् ।\nयत्तपस्यसि कौन्तेय तत्कुरुष्व मदर्पणम्",
+      "transliteration": "yatkaroṣi yadaśnāsi yajjuhoṣi dadāsi yat |\nyattapasyasi kaunteya tatkuruṣva madarpaṇam",
+      "meaning": "Whatever thou doest, whatever thou dost eat, whatever thou dost sacrifice and give, whatever austerities thou practisest, do all as an offering to Me."
+    },
+    {
+      "id": "BG9.29",
+      "chapter": 9,
+      "verse": 29,
+      "theme": "devotion",
+      "sanskrit": "समोऽहं सर्वभूतेषु न मे द्वेष्योऽस्ति न प्रियः ।\nये भजन्ति तु मां भक्त्या मयि ते तेषु चाप्यहम्",
+      "transliteration": "samo'haṃ sarvabhūteṣu na me dveṣyo'sti na priyaḥ |\nye bhajanti tu māṃ bhaktyā mayi te teṣu cāpyaham",
+      "meaning": "I am the same to all beings. I favour none, and I hate none. But those who worship Me devotedly, they live in Me, and I in them."
+    },
+    {
+      "id": "BG9.31",
+      "chapter": 9,
+      "verse": 31,
+      "theme": "hope",
+      "sanskrit": "क्षिप्रं भवति धर्मात्मा शश्वच्छान्तिं निगच्छति ।\nकौन्तेय प्रतिजानीहि न मे भक्तः प्रणश्यति",
+      "transliteration": "kṣipraṃ bhavati dharmātmā śaśvacchāntiṃ nigacchati |\nkaunteya pratijānīhi na me bhaktaḥ praṇaśyati",
+      "meaning": "He shall attain spirituality ere long, and Eternal Peace shall be his. O Arjuna! Believe me, My devotee is never lost."
+    },
+    {
+      "id": "BG9.34",
+      "chapter": 9,
+      "verse": 34,
+      "theme": "devotion",
+      "sanskrit": "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु ।\nमामेवैष्यसि युक्त्वैवमात्मानं मत्परायणः",
+      "transliteration": "manmanā bhava madbhakto madyājī māṃ namaskuru |\nmāmevaiṣyasi yuktvaivamātmānaṃ matparāyaṇaḥ",
+      "meaning": "Fix thy mind on Me, devote thyself to Me, sacrifice for Me, surrender to Me, make Me the object of thy aspirations, and thou shalt assuredly become one with Me, Who am thine own Self."
+    },
+    {
+      "id": "BG10.8",
+      "chapter": 10,
+      "verse": 8,
+      "theme": "wisdom",
+      "sanskrit": "अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते ।\nइति मत्वा भजन्ते मां बुधा भावसमन्विताः",
+      "transliteration": "ahaṃ sarvasya prabhavo mattaḥ sarvaṃ pravartate |\niti matvā bhajante māṃ budhā bhāvasamanvitāḥ",
+      "meaning": "I am the source of all; from Me everything flows. Therefore the wise worship Me with unchanging devotion."
+    },
+    {
+      "id": "BG10.9",
+      "chapter": 10,
+      "verse": 9,
+      "theme": "devotion",
+      "sanskrit": "मच्चित्ता मद्गतप्राणा बोधयन्तः परस्परम् ।\nकथयन्तश्च मां नित्यं तुष्यन्ति च रमन्ति च",
+      "transliteration": "maccittā madgataprāṇā bodhayantaḥ parasparam |\nkathayantaśca māṃ nityaṃ tuṣyanti ca ramanti ca",
+      "meaning": "With minds concentrated on Me, with lives absorbed in Me, and enlightening each other, they ever feel content and happy."
+    },
+    {
+      "id": "BG10.10",
+      "chapter": 10,
+      "verse": 10,
+      "theme": "wisdom",
+      "sanskrit": "तेषां सततयुक्तानां भजतां प्रीतिपूर्वकम् ।\nददामि बुद्धियोगं तं येन मामुपयान्ति ते",
+      "transliteration": "teṣāṃ satatayuktānāṃ bhajatāṃ prītipūrvakam |\ndadāmi buddhiyogaṃ taṃ yena māmupayānti te",
+      "meaning": "To those who are always devout and who worship Me with love, I give the power of discrimination, which leads them to Me."
+    },
+    {
+      "id": "BG10.11",
+      "chapter": 10,
+      "verse": 11,
+      "theme": "kindness",
+      "sanskrit": "तेषामेवानुकम्पार्थमहमज्ञानजं तमः ।\nनाशयाम्यात्मभावस्थो ज्ञानदीपेन भास्वता",
+      "transliteration": "teṣāmevānukampārthamahamajñānajaṃ tamaḥ |\nnāśayāmyātmabhāvastho jñānadīpena bhāsvatā",
+      "meaning": "By My grace, I live in their hearts; and I dispel the darkness of ignorance by the shining light of wisdom."
+    },
+    {
+      "id": "BG10.20",
+      "chapter": 10,
+      "verse": 20,
+      "theme": "wisdom",
+      "sanskrit": "अहमात्मा गुडाकेश सर्वभूताशयस्थितः ।\nअहमादिश्च मध्यं च भूतानामन्त एव च",
+      "transliteration": "ahamātmā guḍākeśa sarvabhūtāśayasthitaḥ |\nahamādiśca madhyaṃ ca bhūtānāmanta eva ca",
+      "meaning": "O Arjuna! I am the Self, seated in the hearts of all beings; I am the beginning and the life, and I am the end of them all."
+    },
+    {
+      "id": "BG10.41",
+      "chapter": 10,
+      "verse": 41,
+      "theme": "wisdom",
+      "sanskrit": "यद्यद्विभूतिमत्सत्त्वं श्रीमदूर्जितमेव वा ।\nतत्तदेवावगच्छ त्वं मम तेजोंऽशसम्भवम्",
+      "transliteration": "yadyadvibhūtimatsattvaṃ śrīmadūrjitameva vā |\ntattadevāvagaccha tvaṃ mama tejoṃśasambhavam",
+      "meaning": "Whatever is glorious, excellent, beautiful and mighty, be assured that it comes from a fragment of My splendour."
+    },
+    {
+      "id": "BG12.8",
+      "chapter": 12,
+      "verse": 8,
+      "theme": "devotion",
+      "sanskrit": "मय्येव मन आधत्स्व मयि बुद्धिं निवेशय ।\nनिवसिष्यसि मय्येव अत ऊर्ध्वं न संशयः",
+      "transliteration": "mayyeva mana ādhatsva mayi buddhiṃ niveśaya |\nnivasiṣyasi mayyeva ata ūrdhvaṃ na saṃśayaḥ",
+      "meaning": "Then let thy mind cling only to Me, let thy intellect abide in Me; and without doubt thou shalt live hereafter in Me alone."
+    },
+    {
+      "id": "BG12.13",
+      "chapter": 12,
+      "verse": 13,
+      "theme": "kindness",
+      "sanskrit": "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च ।\nनिर्ममो निरहङ्कारः समदुःखसुखः क्षमी",
+      "transliteration": "adveṣṭā sarvabhūtānāṃ maitraḥ karuṇa eva ca |\nnirmamo nirahaṅkāraḥ samaduḥkhasukhaḥ kṣamī",
+      "meaning": "He who is incapable of hatred towards any being, who is kind and compassionate, free from selfishness, without pride, equable in pleasure and in pain, and forgiving."
+    },
+    {
+      "id": "BG12.14",
+      "chapter": 12,
+      "verse": 14,
+      "theme": "devotion",
+      "sanskrit": "सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः ।\nमय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः",
+      "transliteration": "santuṣṭaḥ satataṃ yogī yatātmā dṛḍhaniścayaḥ |\nmayyarpitamanobuddhiryo madbhaktaḥ sa me priyaḥ",
+      "meaning": "Always contented, self-centred, self-controlled, resolute, with mind and reason dedicated to Me, such a devotee of Mine is My beloved."
+    },
+    {
+      "id": "BG12.15",
+      "chapter": 12,
+      "verse": 15,
+      "theme": "peace",
+      "sanskrit": "यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः ।\nहर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः",
+      "transliteration": "yasmānnodvijate loko lokānnodvijate ca yaḥ |\nharṣāmarṣabhayodvegairmukto yaḥ sa ca me priyaḥ",
+      "meaning": "He who does not harm the world, and whom the world cannot harm, who is not carried away by any impulse of joy, anger or fear, such a one is My beloved."
+    },
+    {
+      "id": "BG12.20",
+      "chapter": 12,
+      "verse": 20,
+      "theme": "devotion",
+      "sanskrit": "ये तु धर्म्यामृतमिदं यथोक्तं पर्युपासते ।\nश्रद्दधाना मत्परमा भक्तास्तेऽतीव मे प्रियाः",
+      "transliteration": "ye tu dharmyāmṛtamidaṃ yathoktaṃ paryupāsate |\nśraddadhānā matparamā bhaktāste'tīva me priyāḥ",
+      "meaning": "Verily those who love the spiritual wisdom as I have taught, whose faith never fails, and who concentrate their whole nature on Me, they indeed are My most beloved."
+    },
+    {
+      "id": "BG16.3",
+      "chapter": 16,
+      "verse": 3,
+      "theme": "kindness",
+      "sanskrit": "तेजः क्षमा धृतिः शौचमद्रोहो नातिमानिता ।\nभवन्ति सम्पदं दैवीमभिजातस्य भारत",
+      "transliteration": "tejaḥ kṣamā dhṛtiḥ śaucamadroho nātimānitā |\nbhavanti sampadaṃ daivīmabhijātasya bhārata",
+      "meaning": "Valour, forgiveness, fortitude, purity, freedom from hate and vanity; these are his who possesses the Godly Qualities, O Arjuna!"
+    },
+    {
+      "id": "BG17.14",
+      "chapter": 17,
+      "verse": 14,
+      "theme": "self-discipline",
+      "sanskrit": "देवद्विजगुरुप्राज्ञपूजनं शौचमार्जवम् ।\nब्रह्मचर्यमहिंसा च शारीरं तप उच्यते",
+      "transliteration": "devadvijaguruprājñapūjanaṃ śaucamārjavam |\nbrahmacaryamahiṃsā ca śārīraṃ tapa ucyate",
+      "meaning": "Worship of God and the Master; respect for the preacher and the philosopher; purity, rectitude, continence and harmlessness - all this is physical austerity."
+    },
+    {
+      "id": "BG17.15",
+      "chapter": 17,
+      "verse": 15,
+      "theme": "kindness",
+      "sanskrit": "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत् ।\nस्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते",
+      "transliteration": "anudvegakaraṃ vākyaṃ satyaṃ priyahitaṃ ca yat |\nsvādhyāyābhyasanaṃ caiva vāṅmayaṃ tapa ucyate",
+      "meaning": "Speech that hurts no one, that is true, is pleasant to listen to and beneficial, and the constant study of the scriptures - this is austerity in speech."
+    },
+    {
+      "id": "BG17.16",
+      "chapter": 17,
+      "verse": 16,
+      "theme": "peace",
+      "sanskrit": "मनः प्रसादः सौम्यत्वं मौनमात्मविनिग्रहः ।\nभावसंशुद्धिरित्येतत्तपो मानसमुच्यते",
+      "transliteration": "manaḥ prasādaḥ saumyatvaṃ maunamātmavinigrahaḥ |\nbhāvasaṃśuddhirityetattapo mānasamucyate",
+      "meaning": "Serenity, kindness, silence, self-control and purity - this is austerity of mind."
+    },
+    {
+      "id": "BG18.46",
+      "chapter": 18,
+      "verse": 46,
+      "theme": "devotion",
+      "sanskrit": "यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम् ।\nस्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः",
+      "transliteration": "yataḥ pravṛttirbhūtānāṃ yena sarvamidaṃ tatam |\nsvakarmaṇā tamabhyarcya siddhiṃ vindati mānavaḥ",
+      "meaning": "Man reaches perfection by dedicating his actions to God, Who is the source of all being, and fills everything."
+    },
+    {
+      "id": "BG18.54",
+      "chapter": 18,
+      "verse": 54,
+      "theme": "peace",
+      "sanskrit": "ब्रह्मभूतः प्रसन्नात्मा न शोचति न काङ्क्षति ।\nसमः सर्वेषु भूतेषु मद्भक्तिं लभते पराम्",
+      "transliteration": "brahmabhūtaḥ prasannātmā na śocati na kāṅkṣati |\nsamaḥ sarveṣu bhūteṣu madbhaktiṃ labhate parām",
+      "meaning": "And when he becomes one with the Eternal, and his soul knows the bliss that belongs to the Self, he feels no desire and no regret, he regards all beings equally and enjoys the blessing of supreme devotion to Me."
+    },
+    {
+      "id": "BG18.62",
+      "chapter": 18,
+      "verse": 62,
+      "theme": "peace",
+      "sanskrit": "तमेव शरणं गच्छ सर्वभावेन भारत ।\nतत्प्रसादात्परां शान्तिं स्थानं प्राप्स्यसि शाश्वतम्",
+      "transliteration": "tameva śaraṇaṃ gaccha sarvabhāvena bhārata |\ntatprasādātparāṃ śāntiṃ sthānaṃ prāpsyasi śāśvatam",
+      "meaning": "With all thy strength, fly unto Him and surrender thyself, and by His grace shalt thou attain Supreme Peace and reach the Eternal Home."
+    },
+    {
+      "id": "BG18.65",
+      "chapter": 18,
+      "verse": 65,
+      "theme": "devotion",
+      "sanskrit": "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु ।\nमामेवैष्यसि सत्यं ते प्रतिजाने प्रियोऽसि मे",
+      "transliteration": "manmanā bhava madbhakto madyājī māṃ namaskuru |\nmāmevaiṣyasi satyaṃ te pratijāne priyo'si me",
+      "meaning": "Dedicate thyself to Me, worship Me, sacrifice all for Me, prostrate thyself before Me, and to Me thou shalt surely come. Truly do I pledge thee; thou art My own beloved."
+    },
+    {
+      "id": "BG18.66",
+      "chapter": 18,
+      "verse": 66,
+      "theme": "hope",
+      "sanskrit": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज ।\nअहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः",
+      "transliteration": "sarvadharmānparityajya māmekaṃ śaraṇaṃ vraja |\nahaṃ tvāṃ sarvapāpebhyo mokṣyayiṣyāmi mā śucaḥ",
+      "meaning": "Give up then thy earthly duties, surrender thyself to Me only. Do not be anxious; I will absolve thee from all thy sin."
+    },
+    {
+      "id": "BG18.78",
+      "chapter": 18,
+      "verse": 78,
+      "theme": "hope",
+      "sanskrit": "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः ।\nतत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम",
+      "transliteration": "yatra yogeśvaraḥ kṛṣṇo yatra pārtho dhanurdharaḥ |\ntatra śrīrvijayo bhūtirdhruvā nītirmatirmama",
+      "meaning": "Wherever is the Lord Shri Krishna, the Prince of Wisdom, and wherever is Arjuna, the Great Archer, I am more than convinced that good fortune, victory, happiness and righteousness will follow"
+    }
+  ]
+}

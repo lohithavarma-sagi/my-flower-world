@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local data (uploads, generated bouquets, local database)
+backend/.data/
+.data/
+
+# Build / deploy artefacts
+.aws-sam/
+infra/packaged.yaml
+dist/
+
+# Test output
+test-results/
+playwright-report/
+playwright/.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
